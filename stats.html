@@ -7,8 +7,9 @@
     <meta name="description" content="PDR Trainer — сторінка статистики з результатами проходження питань, прогресом по темах, правильними та неправильними відповідями.">
     <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="page-background.css">
+    <link rel="stylesheet" href="stats-page.css">
 </head>
-<body style="visibility:hidden;">
+<body class="stats-page" style="visibility:hidden;">
 
     <div id="auth-screen" class="auth-screen">
         <div class="auth-card">
@@ -40,23 +41,25 @@
             </nav>
         </header>
 
-        <main class="page">
-            <section class="hero">
-                <h1>Статистика</h1>
-                <p>
-                    Тут зберігається твій прогрес, правильні та неправильні відповіді, а також статистика по темах.
-                </p>
-
-                <div style="margin-top: 20px;">
-                    <a href="wrong-tests.html" class="btn btn-primary">Мої помилкові тести</a>
+        <main class="page stats-main">
+            <section class="hero stats-hero">
+                <div class="stats-hero-copy">
+                    <span class="stats-kicker"><span class="stats-kicker-dot"></span> ОСОБИСТИЙ КАБІНЕТ</span>
+                    <h1>Твоя статистика<span class="stats-highlight">.</span></h1>
+                    <p>Відстежуй свій прогрес, аналізуй результати та повертайся до запитань, у яких припустився помилки.</p>
+                </div>
+                <div class="stats-hero-action">
+                    <a href="wrong-tests.html" class="btn btn-primary stats-review-button">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5"/><path d="M3.05 11a9 9 0 1 1 2.2 6.6M3 6v5h5"/></svg>
+                        Мої помилкові тести
+                        <svg class="stats-action-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                    </a>
+                    <span>Повторення допомагає закріпити знання</span>
                 </div>
             </section>
 
-            <section id="stats" class="card-section">
-                <h2>Завантаження статистики...</h2>
-                <div class="panel">
-                    <p>Почекай трохи, дані підтягуються з бази.</p>
-                </div>
+            <section id="stats" class="card-section stats-content" aria-live="polite">
+                <div class="stats-loading" role="status"><span class="stats-spinner" aria-hidden="true"></span><div><h2>Завантаження статистики...</h2><p>Отримуємо твої результати.</p></div></div>
             </section>
         </main>
     </div>

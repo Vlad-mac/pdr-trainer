@@ -1600,6 +1600,95 @@ function openTraining() {
    STATISTICS
 ========================================================= */
 
+function renderStatsDashboard(statsSection, stats, topicStats, total, correct, wrong, percent, totalTimeSeconds, averageTimeSeconds) {
+    // Presentation only: consumes the existing statistics computed by renderStats.
+    const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const number = value => Number(value).toLocaleString("uk-UA");
+    const icon = (name) => {
+        const paths = {
+            list: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/>',
+            check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+            wrong: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+            clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+            speed: '<path d="M4 16a8 8 0 1 1 16 0M7 16h10m-5-4 4-4"/><circle cx="12" cy="16" r="1"/>',
+            grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+            history: '<path d="M3 12a9 9 0 1 1 2.6 6.4M3 7v5h5m4-5v5l3 2"/>',
+            empty: '<path d="M4 19h16M7 15v-4m5 4V5m5 10V8"/>'
+        };
+        return `<svg class="stats-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ""}</svg>`;
+    };
+    const metric = (label, value, type, symbol) => `
+        <article class="stats-metric stats-metric--${type}">
+            <span class="stats-metric-symbol">${icon(symbol)}</span>
+            <span class="stats-metric-label">${label}</span>
+            <strong class="stats-metric-value">${value}</strong>
+        </article>`;
+    const overview = `
+        <div class="stats-section-heading">
+            <div><span class="stats-section-eyebrow">ОГЛЯД</span><h2>Загальні результати</h2></div>
+            <span class="stats-section-caption">Усі збережені відповіді</span>
+        </div>
+        <div class="stats-overview">
+            <article class="stats-accuracy">
+                <div class="stats-accuracy-ring${total ? "" : " stats-accuracy-ring--empty"}" style="--accuracy: ${percent}%;" role="img" aria-label="Успішність: ${percent}%">
+                    <div class="stats-accuracy-inner"><strong>${percent}<span>%</span></strong><span>успішність</span></div>
+                </div>
+                <div class="stats-accuracy-legend">
+                    <span><i class="stats-legend-good"></i> Правильні</span>
+                    <span><i class="stats-legend-bad"></i> Неправильні</span>
+                </div>
+            </article>
+            <div class="stats-overview-metrics">
+                <div class="stats-metric-row">
+                    ${metric("Всього відповідей", number(total), "neutral", "list")}
+                    ${metric("Правильних", number(correct), "good", "check")}
+                    ${metric("Неправильних", number(wrong), "bad", "wrong")}
+                </div>
+                <div class="stats-metric-row stats-metric-row--time">
+                    ${metric("Загальний час", formatTime(totalTimeSeconds), "time", "clock")}
+                    ${metric("Середній час на відповідь", formatTime(averageTimeSeconds), "time", "speed")}
+                </div>
+            </div>
+        </div>`;
+    const topics = Object.entries(topicStats);
+    const topicCards = topics.length ? `<div class="stats-topic-grid">${topics.map(([topic, data]) => {
+        const success = data.total > 0 ? Math.round(data.correct / data.total * 100) : 0;
+        return `<article class="stats-topic-card">
+            <div class="stats-topic-title"><h3>${escape(topic)}</h3><span class="stats-topic-percent">${success}%</span></div>
+            <div class="stats-progress" role="progressbar" aria-label="Успішність теми" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${success}"><span style="width:${success}%"></span></div>
+            <div class="stats-topic-counts">
+                <div><span>Всього</span><strong>${number(data.total)}</strong></div>
+                <div class="stats-good-text"><span>Правильно</span><strong>${number(data.correct)}</strong></div>
+                <div class="stats-bad-text"><span>Помилки</span><strong>${number(data.wrong)}</strong></div>
+            </div>
+            <div class="stats-topic-times">
+                <span>${icon("clock")} <span>Час <strong>${formatTime(data.time)}</strong></span></span>
+                <span>${icon("speed")} <span>Середній <strong>${data.total > 0 ? formatTime(Math.round(data.time / data.total)) : "0 с"}</strong></span></span>
+            </div>
+        </article>`;
+    }).join("")}</div>` : `<div class="stats-empty"><span class="stats-empty-icon">${icon("empty")}</span><h3>Твоя статистика з’явиться тут</h3><p>Пройди перші тести, щоб бачити результати за темами.</p><a href="topics.html" class="btn btn-primary">Перейти до тестів</a></div>`;
+    const topicSection = `
+        <div class="stats-section-heading stats-section-heading--spaced">
+            <div><span class="stats-section-eyebrow">ДЕТАЛІ</span><h2>Статистика по темах</h2></div>
+            ${topics.length ? `<span class="stats-section-caption">Тем із результатами: ${number(topics.length)}</span>` : ""}
+        </div>${topicCards}`;
+    const history = stats.length ? `
+        <div class="stats-section-heading stats-section-heading--spaced">
+            <div><span class="stats-section-eyebrow">ІСТОРІЯ</span><h2>Останні відповіді</h2></div>
+            <span class="stats-section-caption">Останні ${Math.min(10, stats.length)}</span>
+        </div>
+        <div class="stats-history">
+            <div class="stats-history-header"><span>Тема</span><span>Результат</span><span>Час</span></div>
+            ${stats.slice(-10).reverse().map(item => `
+                <div class="stats-history-row">
+                    <span class="stats-history-topic">${escape(item.topic)}</span>
+                    <span class="stats-result-chip ${item.correct ? "stats-result-good" : "stats-result-bad"}">${icon(item.correct ? "check" : "wrong")}${item.correct ? "Правильно" : "Неправильно"}</span>
+                    <span class="stats-history-time">${formatTime(Number(item.timeSpentSeconds) || 0)}</span>
+                </div>`).join("")}
+        </div>` : "";
+    statsSection.innerHTML = overview + topicSection + history;
+}
+
 async function renderStats() {
 
     const statsSection =
@@ -1719,201 +1808,7 @@ async function renderStats() {
     });
 
 
-    /*
-       HTML статистики по темах
-    */
-
-    const topicStatsHtml =
-        Object.keys(topicStats).length
-
-            ? Object.entries(topicStats)
-                .map(
-                    ([topic, data]) => `
-                        <div
-                            class="panel"
-                            style="margin-top:16px;"
-                        >
-
-                            <h3
-                                style="
-                                    margin-bottom:10px;
-                                "
-                            >
-                                ${topic}
-                            </h3>
-
-                            <p>
-                                Всього:
-                                ${data.total}
-                            </p>
-
-                            <p>
-                                Правильних:
-                                ${data.correct}
-                            </p>
-
-                            <p>
-                                Неправильних:
-                                ${data.wrong}
-                            </p>
-
-                            <p>
-                                Час:
-                                ${formatTime(
-                                    data.time
-                                )}
-                            </p>
-
-                            <p>
-                                Середній час:
-                                ${
-                                    data.total > 0
-                                        ? formatTime(
-                                            Math.round(
-                                                data.time /
-                                                data.total
-                                            )
-                                        )
-                                        : "0 с"
-                                }
-                            </p>
-
-                        </div>
-                    `
-                )
-                .join("")
-
-            : `
-                <div class="panel">
-                    <p>
-                        Поки що немає даних
-                        для статистики.
-                    </p>
-                </div>
-            `;
-
-
-    /*
-       Історія відповідей
-    */
-
-    const historyHtml =
-        stats.length
-
-            ? `
-                <h2
-                    style="
-                        margin-top:24px;
-                    "
-                >
-                    Останні відповіді
-                </h2>
-
-                <div class="panel">
-
-                    ${
-                        stats
-                            .slice(-10)
-                            .reverse()
-                            .map(
-                                (item) => `
-                                    <p>
-
-                                        <strong>
-                                            ${item.topic}
-                                        </strong>
-
-                                        —
-
-                                        ${
-                                            item.correct
-                                                ? "✅ правильно"
-                                                : "❌ неправильно"
-                                        }
-
-                                        —
-
-                                        час:
-
-                                        ${formatTime(
-                                            Number(
-                                                item.timeSpentSeconds
-                                            ) || 0
-                                        )}
-
-                                    </p>
-                                `
-                            )
-                            .join("")
-                    }
-
-                </div>
-            `
-
-            : "";
-
-
-    /*
-       Виводимо статистику
-    */
-
-    statsSection.innerHTML = `
-
-        <h2>
-            Статистика
-        </h2>
-
-        <div class="panel">
-
-            <p>
-                Всього відповідей:
-                ${total}
-            </p>
-
-            <p>
-                Правильних:
-                ${correct}
-            </p>
-
-            <p>
-                Неправильних:
-                ${wrong}
-            </p>
-
-            <p>
-                Успішність:
-                ${percent}%
-            </p>
-
-            <p>
-                Загальний час:
-                ${formatTime(
-                    totalTimeSeconds
-                )}
-            </p>
-
-            <p>
-                Середній час на відповідь:
-                ${formatTime(
-                    averageTimeSeconds
-                )}
-            </p>
-
-        </div>
-
-
-        <h2
-            style="
-                margin-top:24px;
-            "
-        >
-            Статистика по темах
-        </h2>
-
-        ${topicStatsHtml}
-
-        ${historyHtml}
-    `;
+    renderStatsDashboard(statsSection, stats, topicStats, total, correct, wrong, percent, totalTimeSeconds, averageTimeSeconds);
 }
 
 
