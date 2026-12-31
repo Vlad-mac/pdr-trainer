@@ -6,6 +6,8 @@ let answered = false;
 let currentTopic = "";
 let currentMode = "topic"; // "topic", "exam", "wrong"
 let currentExamTicket = null;
+let fixedExamAccessReady = false;
+let examStartRequest = 0;
 let questionStates = {};
 let currentTopicStarted = false;
 
@@ -807,8 +809,7 @@ function startTopic() {
    START EXAM
 ========================================================= */
 
-function resolveFixedExamTicket(ticketNumber) {
-    const refs = window.PDR_FIXED_TICKETS?.[ticketNumber - 1];
+function resolveFixedExamTicket(refs) {
     if (!Array.isArray(refs) || refs.length !== 20) return null;
 
     const questions = refs.map(ref => {
@@ -827,23 +828,33 @@ function resolveFixedExamTicket(ticketNumber) {
 function renderFixedExamTickets() {
     const section = document.getElementById("fixed-exam-section");
     const grid = document.getElementById("fixed-ticket-grid");
-    if (!section || !grid) return;
-    if (!Array.isArray(window.PDR_FIXED_TICKETS) || window.PDR_FIXED_TICKETS.length !== 86) return;
+    const locked = document.getElementById("fixed-ticket-locked");
+    const panel = document.getElementById("fixed-ticket-panel");
+    const action = document.getElementById("fixed-ticket-access-action");
+    if (!section || !grid || !locked || !panel || !action || !fixedExamAccessReady) return;
 
+    const allowed = Boolean(currentUser) && hasPaidAccess(currentProfile);
+    locked.hidden = allowed;
+    panel.hidden = !allowed;
+    action.href = currentUser ? "index.html#home-payment-title" : "auth.html";
+    action.textContent = currentUser ? "Оплатити доступ" : "Увійти або зареєструватися";
     grid.replaceChildren();
-    for (let n = 1; n <= 86; n++) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "btn btn-secondary fixed-ticket-btn";
-        button.textContent = `Білет №${n}`;
-        button.disabled = !resolveFixedExamTicket(n);
-        button.addEventListener("click", () => startExam(n));
-        grid.appendChild(button);
+
+    if (allowed) {
+        for (let n = 1; n <= 86; n++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn btn-secondary fixed-ticket-btn";
+            button.textContent = `Білет №${n}`;
+            button.disabled = allQuestions.length === 0;
+            button.addEventListener("click", () => startExam(n));
+            grid.appendChild(button);
+        }
     }
     section.hidden = false;
 }
 
-function startExam(ticketNumber = null) {
+async function startExam(ticketNumber = null) {
     if (!currentUser) {
         alert(
             "Спочатку потрібно увійти або зареєструватися."
@@ -851,10 +862,47 @@ function startExam(ticketNumber = null) {
         return;
     }
 
-    const fixedQuestions = ticketNumber === null ? null : resolveFixedExamTicket(ticketNumber);
-    if (ticketNumber !== null && !fixedQuestions) {
-        alert("Не вдалося завантажити цей білет. Онови сторінку.");
-        return;
+    const request = ++examStartRequest;
+    let fixedQuestions = null;
+    if (ticketNumber !== null) {
+        if (!Number.isInteger(ticketNumber) || ticketNumber < 1 || ticketNumber > 86) return;
+
+        // Recheck the current subscription; the database enforces access independently.
+        const userId = currentUser.id;
+        await refreshProfile();
+        if (request !== examStartRequest || currentUser?.id !== userId) return;
+        if (!hasPaidAccess(currentProfile)) {
+            renderFixedExamTickets();
+            alert("Для доступу до білетів потрібна активна оплата на 6 тижнів.");
+            return;
+        }
+
+        try {
+            const { data, error } = await supabaseClient
+                .from("fixed_exam_tickets")
+                .select("question_refs")
+                .eq("ticket_number", ticketNumber)
+                .maybeSingle();
+            if (request !== examStartRequest || currentUser?.id !== userId) return;
+            if (error || !data) {
+                alert("Не вдалося відкрити білет. Перевір активність доступу або онови сторінку.");
+                return;
+            }
+            if (!hasPaidAccess(currentProfile)) {
+                renderFixedExamTickets();
+                alert("Термін доступу до білетів завершився.");
+                return;
+            }
+            fixedQuestions = resolveFixedExamTicket(data.question_refs);
+        } catch (error) {
+            if (request !== examStartRequest || currentUser?.id !== userId) return;
+            console.error("Помилка завантаження білета:", error);
+        }
+
+        if (!fixedQuestions) {
+            alert("Не вдалося завантажити цей білет. Онови сторінку.");
+            return;
+        }
     }
 
     currentExamTicket = ticketNumber;
@@ -2688,6 +2736,8 @@ async function logoutUser() {
 
     currentUser = null;
     currentProfile = null;
+    ++examStartRequest;
+    renderFixedExamTickets();
     syncAuthNavigation();
 
 
@@ -3258,6 +3308,8 @@ async function checkCurrentUser() {
         }
     }
 
+    fixedExamAccessReady = true;
+    renderFixedExamTickets();
     document.body.style.visibility = "visible";
 }
 
