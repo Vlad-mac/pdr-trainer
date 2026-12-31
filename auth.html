@@ -44,7 +44,23 @@
                 <button type="button" id="auth-forgot-password-button" class="auth-text-button" onclick="requestPasswordRecovery()">Забули пароль?</button>
                 <button type="button" class="btn btn-primary auth-submit" id="auth-login-button" onclick="loginFromForm()">Увійти <span aria-hidden="true">→</span></button>
                 <button type="button" class="btn btn-primary auth-submit" id="auth-register-button" onclick="registerFromForm()" hidden>Зареєструватися <span aria-hidden="true">→</span></button>
+                <div id="google-auth-option" class="google-auth-option" hidden>
+                    <div class="google-auth-divider"><span>або</span></div>
+                    <button type="button" class="google-auth-button" id="google-auth-button">
+                        <img src="images/google-g.png" width="20" height="20" alt="">
+                        <span>Продовжити з Google</span>
+                    </button>
+                </div>
                 <p class="auth-mode-note" id="auth-mode-note">Вперше тут? Обери «Реєстрація».</p>
+            </div>
+
+            <div id="google-auth-completion" class="auth-form" hidden>
+                <p class="auth-subtitle" id="google-auth-completion-note">Підтвердь ПІБ, щоб завершити створення профілю.</p>
+                <label class="auth-field" for="google-auth-full-name">
+                    <span>ПІБ</span>
+                    <input type="text" id="google-auth-full-name" autocomplete="name" maxlength="160">
+                </label>
+                <button type="button" id="google-auth-complete-button" class="btn btn-primary auth-submit">Продовжити</button>
             </div>
 
             <div id="auth-recovery-form" class="auth-form" style="display: none;">
@@ -67,5 +83,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
     <script src="auth-page.js"></script>
+    <script src="auth-google.js"></script>
 </body>
 </html>

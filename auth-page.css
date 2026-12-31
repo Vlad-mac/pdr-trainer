@@ -193,3 +193,13 @@
     .auth-page .auth-brand { font-size: 21px; }
     .auth-page .auth-back { font-size: 11px; padding-inline: 8px; }
 }
+
+/* Google authentication: presented only after the isolated integration is enabled. */
+.auth-page .google-auth-option { display:grid; gap:12px; }
+.auth-page .google-auth-divider { display:flex; gap:12px; align-items:center; color:#aabbd3; font-size:13px; }
+.auth-page .google-auth-divider::before,.auth-page .google-auth-divider::after { content:""; height:1px; background:#394b65; flex:1; }
+.auth-page .google-auth-button { min-height:48px; width:100%; display:flex; justify-content:center; align-items:center; gap:12px; background:#fff; color:#1f1f1f; border:1px solid #747775; border-radius:12px; font:500 14px/20px 'Google Sans',Arial,sans-serif; cursor:pointer; padding:10px 16px; }
+.auth-page .google-auth-button:hover { background:#f4f6f9; }
+.auth-page .google-auth-button:disabled { opacity:.65; cursor:wait; }
+.auth-page .google-auth-button img { display:block; flex:0 0 20px; object-fit:contain; }
+.auth-page #google-auth-completion { gap:14px; }
