@@ -35,7 +35,9 @@
     .no-results { display: none; background: #121d30; border: 1px solid #263750; border-radius: 12px; padding: 25px; text-align: center; color: #aebbd0; }
     .footer { text-align: center; color: #8190a6; font-size: 13px; margin-top: 35px; line-height: 1.6; }
     @media (max-width: 600px) { header { padding: 13px 15px; } .logo { font-size: 15px; } .back-link { font-size: 12px; } .wrap { padding: 18px 12px 40px; } .hero { padding: 21px 17px; } .rule-card { padding: 16px; } .rule-card h2 { font-size: 16px; } .rule-card li { padding: 10px 11px; } }
-  </style>
+  .rule-illustrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 14px 0; }
+.rule-illustrations img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid #263750; border-radius: 10px; background: #0b1220; }
+</style>
   <link rel="stylesheet" href="../page-background.css">
 </head>
 <body>
@@ -44,16 +46,137 @@
     <section class="hero"><span class="section-label">ТЕМА 33.4</span><h1>Наказові знаки</h1><p>Знаки, що вказують обов’язкові напрямки руху, дозволені види транспорту та призначені доріжки.</p></section>
     <div class="tools"><input type="search" class="search" id="ruleSearch" placeholder="Пошук за номером знака або ключовим словом..." aria-label="Пошук у темі"><div class="result-count" id="resultCount"></div></div>
     <section class="content" id="content">
-      <article class="rule-card"><h2>4.1–4.6. Напрямки руху</h2><ul><li><b>4.1</b> «Рух прямо».</li><li><b>4.2</b> «Рух праворуч».</li><li><b>4.3</b> «Рух ліворуч».</li><li><b>4.4</b> «Рух прямо або праворуч».</li><li><b>4.5</b> «Рух прямо або ліворуч».</li><li><b>4.6</b> «Рух праворуч або ліворуч».</li></ul><p>Знаки 4.1–4.6 вимагають руху лише у напрямках, показаних стрілками. Знаки 4.3, 4.5 і 4.6 дозволяють також розворот транспортних засобів.</p></article>
-      <article class="rule-card"><h2>4.7–4.9. Об’їзд перешкоди</h2><ul><li><b>4.7</b> «Об’їзд перешкоди з правого боку».</li><li><b>4.8</b> «Об’їзд перешкоди з лівого боку».</li><li><b>4.9</b> «Об’їзд перешкоди з правого або лівого боку».</li></ul><p>Знаки 4.7 і 4.8 дозволяють об’їзд лише з боку, показаного стрілкою.</p></article>
-      <article class="rule-card"><h2>4.10. «Круговий рух»</h2><p>Вимагає об’їзду клумби (центрального острівця) в напрямку, показаному стрілками на перехресті з круговим рухом.</p></article>
-      <article class="rule-card"><h2>4.11. «Рух легкових автомобілів»</h2><p>Дозволяється рух лише легкових автомобілів, автобусів, мотоциклів, маршрутних транспортних засобів і вантажних автомобілів, дозволена максимальна маса яких не перевищує 3,5 т.</p><p>Дія знака 4.11 не поширюється на транспортні засоби, що обслуговують громадян чи належать громадянам, які проживають або працюють у позначеній зоні, а також на транспортні засоби, що обслуговують підприємства, розташовані у цій зоні. У таких випадках транспортні засоби повинні в’їжджати до позначеної зони і виїжджати з неї на найближчому перехресті до місця призначення.</p></article>
-      <article class="rule-card"><h2>4.12–4.13. Мінімальна швидкість</h2><ul><li><b>4.12</b> «Обмеження мінімальної швидкості». Рух із швидкістю не меншою, ніж зазначено на знаку, але і не більшою, ніж це передбачено <a href="https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF#n503" target="_blank" rel="noopener noreferrer">пунктами 12.4–12.7</a> цих Правил.</li><li><b>4.13</b> «Кінець обмеження мінімальної швидкості».</li></ul></article>
-      <article class="rule-card"><h2>4.14–4.18. Велосипедні та пішохідні доріжки</h2><ul><li><b>4.14</b> «Доріжка для велосипедистів». Рух на велосипедах. Дозволяється рух із швидкістю пішохода особам, які рухаються в кріслах колісних. Якщо немає тротуару або пішохідної доріжки, дозволяється також рух пішоходів.</li><li><b>4.15</b> «Кінець доріжки для велосипедистів». Кінець доріжки, позначеної знаком 4.14.</li><li><b>4.16</b> «Доріжка для пішоходів». Застосовується для позначення доріжок, призначених тільки для руху пішоходів.</li><li><b>4.17</b> «Доріжка для пішоходів і велосипедистів». Рух пішоходів і велосипедистів. Дозволяється рух із швидкістю пішохода особам, які рухаються в кріслах колісних.</li><li><b>4.18</b> «Суміжні пішохідна та велосипедна доріжки». Рух пішоходів і велосипедистів відповідно по пішохідній і велосипедній доріжках, які прилягають одна до одної, але розмежовані розміткою 1.1 або кольором покриття. Дозволяється рух із швидкістю пішохода по будь-якій з доріжок особам, які рухаються в кріслах колісних.</li></ul></article>
-      <article class="rule-card"><h2>4.19. «Доріжка для вершників»</h2><p>Рух лише вершників.</p></article>
-      <article class="rule-card"><h2>4.20.1–4.20.3. Напрямок руху транспортних засобів з небезпечними вантажами</h2><p>Показує дозволений напрямок руху транспортних засобів з розпізнавальними знаками «Знак небезпеки» та «Табличка оранжевого кольору».</p></article>
-      <article class="rule-card"><h2>4.21–4.22. Рух із ланцюгами проти ковзання</h2><ul><li><b>4.21</b> «Рух із застосуванням ланцюгів проти ковзання». Рух легкових, вантажних автомобілів та автобусів із застосуванням ланцюгів проти ковзання не менше ніж на двох ведучих колесах транспортного засобу. Знак 4.21 застосовується з табличкою 7.12.</li><li><b>4.22</b> «Кінець ділянки руху із застосуванням ланцюгів проти ковзання». Позначає кінець зони дії знака 4.21.</li></ul></article>
-      <article class="rule-card"><h2>4.23–4.24. Суміщений рух легкових автомобілів та велосипедистів</h2><ul><li><b>4.23</b> «Дорога для суміщеного руху легкових автомобілів та велосипедистів». Позначає початок вулиць і доріг місцевого значення (крім пішохідних вулиць), призначених для суміщеного руху велосипедистів і легкових автомобілів.</li><li><b>4.24</b> «Кінець дороги для суміщеного руху легкових автомобілів та велосипедистів». Позначає кінець вулиць і доріг місцевого значення (крім пішохідних вулиць), призначених для суміщеного руху велосипедистів і легкових автомобілів.</li></ul></article>
+      <article class="rule-card"><h2>4.1–4.6. Напрямки руху</h2><ul><li><b>4.1</b> «Рух прямо».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.1">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.1" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.1" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знака 4.1" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%204).jpg" alt="Ілюстрація 4 до знака 4.1" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%205).jpg" alt="Ілюстрація 5 до знака 4.1" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.1%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%206).jpg" alt="Ілюстрація 6 до знака 4.1" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.2</b> «Рух праворуч».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.2">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.2%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.2" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.2%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.2" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.2%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знака 4.2" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.3</b> «Рух ліворуч».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.3">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.3%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.3" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.3%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.3" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.4</b> «Рух прямо або праворуч».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.4">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.4%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.4" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.4%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.4" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.5</b> «Рух прямо або ліворуч».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.5">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.5%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.5" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.5%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.5" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.5%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знака 4.5" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.5%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%204).jpg" alt="Ілюстрація 4 до знака 4.5" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.6</b> «Рух праворуч або ліворуч».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.6">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.6%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.6" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.6%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.6" loading="lazy" decoding="async">
+</div>
+</li></ul><p>Знаки 4.1–4.6 вимагають руху лише у напрямках, показаних стрілками. Знаки 4.3, 4.5 і 4.6 дозволяють також розворот транспортних засобів.</p></article>
+      <article class="rule-card"><h2>4.7–4.9. Об’їзд перешкоди</h2><ul><li><b>4.7</b> «Об’їзд перешкоди з правого боку».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.7">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.7%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.7" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.7%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.7" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.7%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знака 4.7" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.8</b> «Об’їзд перешкоди з лівого боку».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.8">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.8%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.8" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.8%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.8" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.9</b> «Об’їзд перешкоди з правого або лівого боку».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.9">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.9.jpg" alt="Ілюстрація 1 до знака 4.9" loading="lazy" decoding="async">
+</div>
+</li></ul><p>Знаки 4.7 і 4.8 дозволяють об’їзд лише з боку, показаного стрілкою.</p></article>
+      <article class="rule-card"><h2>4.10. «Круговий рух»</h2><p>Вимагає об’їзду клумби (центрального острівця) в напрямку, показаному стрілками на перехресті з круговим рухом.</p>
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.10">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.10%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.10" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.10%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.10" loading="lazy" decoding="async">
+</div>
+</article>
+      <article class="rule-card"><h2>4.11. «Рух легкових автомобілів»</h2><p>Дозволяється рух лише легкових автомобілів, автобусів, мотоциклів, маршрутних транспортних засобів і вантажних автомобілів, дозволена максимальна маса яких не перевищує 3,5 т.</p><p>Дія знака 4.11 не поширюється на транспортні засоби, що обслуговують громадян чи належать громадянам, які проживають або працюють у позначеній зоні, а також на транспортні засоби, що обслуговують підприємства, розташовані у цій зоні. У таких випадках транспортні засоби повинні в’їжджати до позначеної зони і виїжджати з неї на найближчому перехресті до місця призначення.</p>
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.11">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.11%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.11" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.11%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.11" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.11%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знака 4.11" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.11%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%204).jpg" alt="Ілюстрація 4 до знака 4.11" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.11%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%205).jpg" alt="Ілюстрація 5 до знака 4.11" loading="lazy" decoding="async">
+</div>
+</article>
+      <article class="rule-card"><h2>4.12–4.13. Мінімальна швидкість</h2><ul><li><b>4.12</b> «Обмеження мінімальної швидкості». Рух із швидкістю не меншою, ніж зазначено на знаку, але і не більшою, ніж це передбачено <a href="https://zakon.rada.gov.ua/laws/show/1306-2001-%D0%BF#n503" target="_blank" rel="noopener noreferrer">пунктами 12.4–12.7</a> цих Правил.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.12">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.12%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.12" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.12%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.12" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.13</b> «Кінець обмеження мінімальної швидкості».
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.13">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.13.jpg" alt="Ілюстрація 1 до знака 4.13" loading="lazy" decoding="async">
+</div>
+</li></ul></article>
+      <article class="rule-card"><h2>4.14–4.18. Велосипедні та пішохідні доріжки</h2><ul><li><b>4.14</b> «Доріжка для велосипедистів». Рух на велосипедах. Дозволяється рух із швидкістю пішохода особам, які рухаються в кріслах колісних. Якщо немає тротуару або пішохідної доріжки, дозволяється також рух пішоходів.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.14">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.14.jpg" alt="Ілюстрація 1 до знака 4.14" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.15</b> «Кінець доріжки для велосипедистів». Кінець доріжки, позначеної знаком 4.14.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.15">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.15.jpg" alt="Ілюстрація 1 до знака 4.15" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.16</b> «Доріжка для пішоходів». Застосовується для позначення доріжок, призначених тільки для руху пішоходів.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.16">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.16.jpg" alt="Ілюстрація 1 до знака 4.16" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.17</b> «Доріжка для пішоходів і велосипедистів». Рух пішоходів і велосипедистів. Дозволяється рух із швидкістю пішохода особам, які рухаються в кріслах колісних.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.17">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.17.jpg" alt="Ілюстрація 1 до знака 4.17" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.18</b> «Суміжні пішохідна та велосипедна доріжки». Рух пішоходів і велосипедистів відповідно по пішохідній і велосипедній доріжках, які прилягають одна до одної, але розмежовані розміткою 1.1 або кольором покриття. Дозволяється рух із швидкістю пішохода по будь-якій з доріжок особам, які рухаються в кріслах колісних.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.18">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.18%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знака 4.18" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.18%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знака 4.18" loading="lazy" decoding="async">
+</div>
+</li></ul></article>
+      <article class="rule-card"><h2>4.19. «Доріжка для вершників»</h2><p>Рух лише вершників.</p>
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.19">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.19.jpg" alt="Ілюстрація 1 до знака 4.19" loading="lazy" decoding="async">
+</div>
+</article>
+      <article class="rule-card"><h2>4.20.1–4.20.3. Напрямок руху транспортних засобів з небезпечними вантажами</h2><p>Показує дозволений напрямок руху транспортних засобів з розпізнавальними знаками «Знак небезпеки» та «Табличка оранжевого кольору».</p>
+<div class="rule-illustrations" aria-label="Ілюстрації до знаків 4.20.1, 4.20.2, 4.20.3">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.20.1%20-%204.20.3%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%201).jpg" alt="Ілюстрація 1 до знаків 4.20.1, 4.20.2, 4.20.3" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.20.1%20-%204.20.3%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%202).jpg" alt="Ілюстрація 2 до знаків 4.20.1, 4.20.2, 4.20.3" loading="lazy" decoding="async">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.20.1%20-%204.20.3%20(%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%203).jpg" alt="Ілюстрація 3 до знаків 4.20.1, 4.20.2, 4.20.3" loading="lazy" decoding="async">
+</div>
+</article>
+      <article class="rule-card"><h2>4.21–4.22. Рух із ланцюгами проти ковзання</h2><ul><li><b>4.21</b> «Рух із застосуванням ланцюгів проти ковзання». Рух легкових, вантажних автомобілів та автобусів із застосуванням ланцюгів проти ковзання не менше ніж на двох ведучих колесах транспортного засобу. Знак 4.21 застосовується з табличкою 7.12.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.21">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.21.jpg" alt="Ілюстрація 1 до знака 4.21" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.22</b> «Кінець ділянки руху із застосуванням ланцюгів проти ковзання». Позначає кінець зони дії знака 4.21.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.22">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.22.jpg" alt="Ілюстрація 1 до знака 4.22" loading="lazy" decoding="async">
+</div>
+</li></ul></article>
+      <article class="rule-card"><h2>4.23–4.24. Суміщений рух легкових автомобілів та велосипедистів</h2><ul><li><b>4.23</b> «Дорога для суміщеного руху легкових автомобілів та велосипедистів». Позначає початок вулиць і доріг місцевого значення (крім пішохідних вулиць), призначених для суміщеного руху велосипедистів і легкових автомобілів.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.23">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.23.jpg" alt="Ілюстрація 1 до знака 4.23" loading="lazy" decoding="async">
+</div>
+</li><li><b>4.24</b> «Кінець дороги для суміщеного руху легкових автомобілів та велосипедистів». Позначає кінець вулиць і доріг місцевого значення (крім пішохідних вулиць), призначених для суміщеного руху велосипедистів і легкових автомобілів.
+<div class="rule-illustrations" aria-label="Ілюстрації до знака 4.24">
+  <img src="https://pub-5cd46f03b5b748d48fb9da62ba1e573f.r2.dev/section-33.4/4.24.jpg" alt="Ілюстрація 1 до знака 4.24" loading="lazy" decoding="async">
+</div>
+</li></ul></article>
       <article class="rule-card"><h2>Загальні правила дії знаків 4.1–4.6</h2><ul><li>Дія знаків 4.1–4.6 не поширюється на транспортні засоби, що рухаються за встановленими маршрутами.</li><li>Дія знаків 4.1–4.6 поширюється на перехрещення проїзних частин, перед яким вони встановлені.</li><li>Дія знака 4.1, установленого на початку дороги або за перехрестям, поширюється на ділянку дороги до найближчого перехрестя. Знак не забороняє поворот праворуч у двори та на інші прилеглі до дороги території.</li></ul></article>
     </section>
     <div class="no-results" id="noResults">За цим запитом нічого не знайдено.</div>
