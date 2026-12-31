@@ -7,8 +7,9 @@
     <meta name="description" content="Сторінка з помилковими тестами користувача PDR Trainer.">
     <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="page-background.css">
+    <link rel="stylesheet" href="wrong-review.css">
 </head>
-<body style="visibility:hidden;">
+<body class="wrong-review-page" style="visibility:hidden;">
 
     <div id="auth-screen" class="auth-screen">
         <div class="auth-card">
@@ -40,27 +41,47 @@
             </nav>
         </header>
 
-        <main class="page">
-    <section class="hero">
-        <h1>Мої помилкові тести</h1>
-        <p>
-            Тут ти можеш повторно пройти всі питання, на які раніше відповідав неправильно.
-        </p>
-    </section>
-
-    <section class="card-section">
-        <div class="panel">
-            <button class="btn btn-primary" onclick="startWrongTestsTraining()">
-                Почати тренування помилок
-            </button>
-        </div>
-    </section>
-
-    <section id="training" class="card-section"></section>
-</main>
+        <main class="page wrong-main">
+            <section class="hero wrong-hero">
+                <div class="wrong-hero-copy">
+                    <a class="wrong-back-link" href="stats.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg> До статистики</a>
+                    <span class="wrong-kicker"><i></i> ПЕРСОНАЛЬНЕ ТРЕНУВАННЯ</span>
+                    <h1>Мої помилкові тести<span>.</span></h1>
+                    <p>Не просто запам’ятовуй відповіді, а розбирайся в помилках. Повторюй саме ті запитання, які потребують уваги.</p>
+                    <div class="wrong-hero-actions">
+                        <button type="button" class="btn btn-primary wrong-start-btn" onclick="launchWrongReviewTraining()">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5"/><path d="M3 11a9 9 0 1 1 2 6m-2-11v5h5"/></svg>
+                            Почати тренування помилок
+                            <svg class="wrong-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="wrong-hero-art" aria-hidden="true">
+                    <div class="wrong-orbit wrong-orbit-outer"></div><div class="wrong-orbit wrong-orbit-inner"></div>
+                    <div class="wrong-art-core">
+                        <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="53" r="33" stroke="#759fda" stroke-width="3" stroke-dasharray="3 8"/><circle cx="46" cy="53" r="23" stroke="#75b6ff" stroke-width="4"/><circle cx="46" cy="53" r="11" stroke="#8bcbff" stroke-width="4"/><path d="M46 53 79 20m-15 0h15v15" stroke="#5ce1b2" stroke-width="6"/><path d="m32 53 10 10 20-20" stroke="#ecf5ff" stroke-width="5"/></svg>
+                    </div>
+                    <span class="wrong-art-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
+                </div>
+            </section>
+            <section class="card-section wrong-overview-section" id="wrong-review-summary" aria-live="polite">
+                <div class="wrong-section-head"><div><span class="wrong-eyebrow">ОГЛЯД</span><h2>Твоя добірка для повторення</h2></div><span class="wrong-caption">Персональні результати</span></div>
+                <div class="wrong-loading" role="status"><span class="wrong-spinner" aria-hidden="true"></span><span>Завантажуємо збережені помилки...</span></div>
+            </section>
+            <section class="card-section wrong-guide">
+                <div class="wrong-section-head"><div><span class="wrong-eyebrow">ЯК ЦЕ ПРАЦЮЄ</span><h2>Три кроки до впевненого результату</h2></div></div>
+                <div class="wrong-guide-grid">
+                    <article class="wrong-guide-card"><span class="wrong-step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/></svg></span><span class="wrong-step-number">01</span><h3>Персональна добірка</h3><p>Тут зібрані запитання, на які твоя остання збережена відповідь була неправильною.</p></article>
+                    <article class="wrong-guide-card"><span class="wrong-step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 2.5 6.3M3 7v5h5m4-5v5l3 2"/></svg></span><span class="wrong-step-number">02</span><h3>Повторення</h3><p>Пройди добірку ще раз. Зосередься на запитаннях, які потребують практики.</p></article>
+                    <article class="wrong-guide-card"><span class="wrong-step-icon wrong-step-success"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 14v-4m5 4V6m5 8v-6"/><path d="m14 4 3-2 3 2"/></svg></span><span class="wrong-step-number">03</span><h3>Прогрес</h3><p>Правильна повторна відповідь оновлює статистику, а виправлене запитання зникає з добірки.</p></article>
+                </div>
+            </section>
+            <section id="training" class="card-section wrong-training"></section>
+        </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="wrong-review.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

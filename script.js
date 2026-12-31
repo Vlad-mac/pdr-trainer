@@ -1482,6 +1482,9 @@ function showResult() {
 
         </div>
     `;
+    if (currentMode === "wrong" && document.getElementById("wrong-review-summary") && typeof renderWrongReviewOverview === "function") {
+        void renderWrongReviewOverview();
+    }
 }
 
 
@@ -3206,6 +3209,9 @@ async function checkCurrentUser() {
     fixedExamAccessReady = true;
     renderFixedExamTickets();
     document.body.style.visibility = "visible";
+    if (document.getElementById("wrong-review-summary") && typeof renderWrongReviewOverview === "function") {
+        void renderWrongReviewOverview();
+    }
 }
 
 /* =========================================================
@@ -3216,6 +3222,6 @@ initReferralCode();
 
 initializePasswordRecovery();
 
-loadQuestions();
+const questionsLoadingPromise = loadQuestions();
 
 checkCurrentUser();
