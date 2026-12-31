@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Правила дорожнього руху — PDR Trainer</title>
-    <meta name="description" content="Вивчай правила дорожнього руху України онлайн. Зручний довідник із пошуком розділів ПДР.">
+    <title>Правила дорожнього руху України онлайн з ілюстраціями | PDR Trainer</title>
+    <meta name="description" content="Електронний довідник ПДР України: правила, дорожні знаки, розмітка, світлофори та ілюстрації. Пошук за розділом і ключовими словами.">
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
@@ -247,6 +247,14 @@
         }
     </style>
   <link rel="stylesheet" href="page-background.css">
+    <link rel="canonical" href="https://pdr-trainer.com/rules.html">
+    <meta property="og:title" content="Правила дорожнього руху України онлайн з ілюстраціями | PDR Trainer">
+    <meta property="og:description" content="Електронний довідник ПДР України: правила, дорожні знаки, розмітка, світлофори та ілюстрації. Пошук за розділом і ключовими словами.">
+    <meta property="og:url" content="https://pdr-trainer.com/rules.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://pdr-trainer.com/images/preview.jpg">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:site_name" content="PDR Trainer">
 </head>
 
 <body>
@@ -567,13 +575,7 @@ const sectionFiles = {
   "33.5": "rules-content/section-33.5.html",
   "33.6": "rules-content/section-33.6.html",
   "33.7": "rules-content/section-33.7.html",
-  "34": "rules-content/section-34.html",
-  "35": "rules-content/section-35.html",
-  "36": "rules-content/section-36.html",
-  "37": "rules-content/section-37.html",
-  "38": "rules-content/section-38.html",
-  "39": "rules-content/section-39.html",
-  "40": "rules-content/section-40.html"
+  "34": "rules-content/section-34.html"
 };
 
 const sectionTexts = {};
@@ -647,8 +649,18 @@ async function loadSectionTexts() {
     const heading = document.createElement("div");
     heading.className = "rule-heading";
 
+    const sectionPath = sectionFiles[topic.number];
     const title = document.createElement("h2");
-    title.textContent = topic.title;
+    if (sectionPath) {
+        const link = document.createElement("a");
+        link.href = sectionPath;
+        link.textContent = topic.title;
+        link.style.color = "inherit";
+        link.style.textDecoration = "none";
+        title.appendChild(link);
+    } else {
+        title.textContent = topic.title;
+    }
 
     const description = document.createElement("p");
     description.textContent = topic.description;
@@ -658,7 +670,6 @@ async function loadSectionTexts() {
     const chevron = document.createElement("span");
     chevron.className = "rule-chevron";
 
-    const sectionPath = sectionFiles[topic.number];
 
     if (sectionPath) {
         chevron.textContent = "→";
@@ -689,6 +700,7 @@ async function loadSectionTexts() {
 
     if (sectionPath) {
         summary.addEventListener("click", function(event) {
+            if (event.target.closest("a")) return;
             event.preventDefault();
             window.location.href = sectionPath;
         });
