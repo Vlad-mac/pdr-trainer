@@ -1,0 +1,94 @@
+/* Modern layouts for test catalog and exam pages only. */
+.learning-page{--lp-border:rgba(142,166,201,.17);--lp-surface:rgba(24,38,61,.88);--lp-muted:#aebed4;--lp-blue:#82b8ff;--lp-green:#57dfad}
+.learning-page [hidden]{display:none!important}
+.learning-page .learning-main{width:min(1200px,calc(100% - 48px))}
+.learning-page .learning-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr);align-items:center;gap:clamp(20px,5vw,65px);padding:clamp(24px,5vw,49px);background:linear-gradient(120deg,rgba(12,23,44,.98),rgba(23,47,80,.86));border:1px solid rgba(121,170,236,.23);border-radius:26px;box-shadow:0 22px 55px rgba(3,9,20,.24)}
+.learning-page .learning-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 94% 10%,rgba(51,132,255,.2),transparent 63%)}
+.learning-page .learning-hero-copy{min-width:0}
+.learning-page .learning-kicker{display:flex;align-items:center;gap:9px;letter-spacing:.14em;font-weight:750;font-size:11px;color:#a7ccff;margin-bottom:13px}
+.learning-page .learning-kicker i{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#70acff;box-shadow:0 0 13px #579dff}
+.learning-page .learning-hero h1{font-size:clamp(34px,5vw,55px);line-height:1.1;letter-spacing:-.045em;margin:0 0 12px;overflow-wrap:anywhere}
+.learning-page .learning-hero h1 span{color:#72b3ff}
+.learning-page .learning-hero p{font-size:clamp(15px,1.65vw,18px);line-height:1.65;color:#c3d1e4;max-width:650px;margin:0}
+.learning-page .learning-hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.learning-page .learning-hero-metrics>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:19px 16px;background:rgba(26,49,83,.63);border:1px solid rgba(140,184,239,.19);border-radius:18px;box-shadow:inset 0 1px 0 rgba(172,207,255,.08)}
+.learning-page .learning-hero-metrics strong{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.045em;color:#f3f8ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.learning-page .learning-hero-metrics span{font-size:12px;line-height:1.4;color:#aac5e8}
+.learning-page .learning-panel{background:rgba(13,22,39,.90);border:1px solid var(--lp-border);border-radius:26px;padding:clamp(18px,3.4vw,34px);box-shadow:0 14px 46px rgba(3,9,23,.22)}
+.learning-page .learning-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 20px}
+.learning-page .learning-eyebrow{display:block;margin-bottom:4px;font-size:10px;font-weight:750;color:#8cbcff;letter-spacing:.14em}
+.learning-page .learning-section-heading h2{margin:0;font-size:clamp(21px,2.6vw,30px);line-height:1.2;letter-spacing:-.035em}
+.learning-page .learning-section-heading p{margin:5px 0 0;color:var(--lp-muted);font-size:13px;line-height:1.45}
+.learning-page .learning-text-link{display:inline-flex;gap:6px;align-items:center;color:#a7caff;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
+.learning-page .learning-text-link:hover{color:#fff;text-decoration:underline}
+.learning-page .learning-arrow{width:16px;height:16px;flex:0 0 auto}
+.learning-page .catalog-tools{display:grid;gap:13px;margin-bottom:24px}
+.learning-page .learning-search{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 15px;border:1px solid rgba(130,164,208,.25);border-radius:14px;background:rgba(21,36,60,.85);color:#90b7ed;min-width:0}
+.learning-page .learning-search:focus-within{border-color:#78adf8;box-shadow:0 0 0 3px rgba(102,159,244,.12)}
+.learning-page .learning-search svg{width:21px;height:21px;flex:0 0 auto}
+.learning-page .learning-search input{background:transparent;border:0;color:#f2f6fd;font:500 15px Arial,sans-serif;min-width:0;width:100%;padding:14px 0;outline:none;box-sizing:border-box}
+.learning-page .learning-search input::placeholder{color:#a4b7d1}
+.learning-page .learning-search input:focus-visible{outline:none}
+.learning-page .learning-search input::-webkit-search-cancel-button{display:none}
+.learning-page .learning-search button{background:transparent;color:#adcaef;border:0;font:400 24px Arial;cursor:pointer;padding:5px;line-height:1}
+.learning-page .catalog-filter-row{display:flex;flex-wrap:wrap;gap:8px}
+.learning-page .learning-filter{background:rgba(30,45,67,.75);border:1px solid var(--lp-border);color:#b9cae0;border-radius:999px;min-height:36px;padding:8px 13px;font:600 13px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.learning-page .learning-filter:hover{background:rgba(59,104,168,.32);color:#fff}
+.learning-page .learning-filter.active{background:#286be3;color:#fff;border-color:#4b91ff;box-shadow:0 5px 14px rgba(31,105,231,.2)}
+.learning-page .learning-caption{margin:0;color:#91a6c2;font-size:13px;font-variant-numeric:tabular-nums}
+.learning-page .catalog-group+.catalog-group{margin-top:29px;padding-top:25px;border-top:1px solid var(--lp-border)}
+.learning-page .catalog-group-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:12px}
+.learning-page .catalog-group-heading h3{font-size:clamp(17px,1.8vw,22px);line-height:1.35;color:#eaf1fd;margin:0;font-weight:750;letter-spacing:-.015em}
+.learning-page .catalog-group-heading p{margin:3px 0 0;font-size:13px;color:#a8b9d1;line-height:1.4}
+.learning-page .catalog-group-heading>span{color:#a9c9fa;background:rgba(100,158,241,.10);border:1px solid rgba(129,177,240,.12);border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.learning-page .catalog-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.learning-page .catalog-topic-card{width:100%;display:flex;align-items:center;text-align:left;gap:12px;min-width:0;min-height:100px;padding:15px;background:var(--lp-surface);border:1px solid var(--lp-border);border-radius:17px;color:#edf4ff;font:inherit;appearance:none;cursor:pointer;box-shadow:none;transition:background .16s,border-color .16s,transform .16s}
+.learning-page .catalog-topic-card:hover{background:#203653;border-color:rgba(120,178,251,.42);transform:translateY(-1px);box-shadow:none}
+.learning-page .catalog-topic-card:active{transform:none}
+.learning-page .catalog-topic-number{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:rgba(113,174,255,.12);border:1px solid rgba(141,191,255,.13);font-size:14px;font-weight:750;color:#a8d0ff;font-variant-numeric:tabular-nums}
+.learning-page .catalog-topic-body{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.learning-page .catalog-topic-body strong{font-size:14px;line-height:1.36;font-weight:650;overflow-wrap:anywhere}
+.learning-page .catalog-topic-count{font-size:12px;color:#9aafc9;line-height:1.2}
+.learning-page .catalog-topic-arrow{display:grid;place-items:center;flex:0 0 19px;color:#91b5e7;opacity:.8}
+.learning-page .learning-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:26px 18px;background:rgba(20,32,52,.55);border:1px dashed rgba(139,174,224,.27);border-radius:18px}
+.learning-page .learning-empty strong{font-size:17px;color:#ebf2fd}.learning-page .learning-empty p{margin:0;color:var(--lp-muted);font-size:14px}.learning-page .learning-empty .btn{width:auto;min-height:42px;margin-top:5px}
+.learning-page .learning-locked-panel,.learning-page .exam-ticket-lock{background:linear-gradient(135deg,rgba(25,38,61,.95),rgba(29,43,63,.81));border:1px solid var(--lp-border);border-radius:19px;padding:23px;color:#d5e2f4}
+.learning-page .learning-lock-symbol{display:grid;place-items:center;width:55px;height:55px;border-radius:16px;background:rgba(123,178,255,.12);color:#a7ccff;border:1px solid rgba(133,183,255,.14);flex:0 0 auto}
+.learning-page .learning-lock-symbol svg{width:29px;height:29px}
+.learning-page .learning-locked-panel h3,.learning-page .exam-ticket-lock h3{font-size:19px;margin:10px 0 5px;color:#eef5ff}
+.learning-page .learning-locked-panel p,.learning-page .exam-ticket-lock p{font-size:14px;margin:5px 0 13px;line-height:1.55;color:#b4c5de}
+.learning-page .learning-locked-panel .btn{margin-top:5px}
+.learning-page .learning-session{scroll-margin-top:125px}
+.learning-page .learning-session>h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin-top:0}
+.learning-page .learning-session-placeholder{display:flex;gap:15px;align-items:center;padding:20px;background:var(--lp-surface);border:1px solid var(--lp-border);border-radius:17px}
+.learning-page .learning-session-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:14px;background:rgba(111,173,255,.12);color:var(--lp-blue);flex:0 0 auto}
+.learning-page .learning-session-icon svg{width:26px;height:26px}
+.learning-page .learning-session-placeholder strong{display:block;font-size:16px;color:#e9f2ff;margin-bottom:3px}
+.learning-page .learning-session-placeholder p{margin:0;font-size:13px;color:var(--lp-muted)}
+.learning-page .learning-session .panel{background:var(--lp-surface);border:1px solid var(--lp-border);border-radius:19px}
+.learning-page .learning-session .quiz-header{gap:10px}
+.learning-page .learning-session .question-counter{font-variant-numeric:tabular-nums}
+.learning-page .learning-session .question-image{border-radius:13px}
+.learning-page .exam-random{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;position:relative;overflow:hidden}
+.learning-page .exam-mode-symbol{display:grid;place-items:center;width:70px;height:70px;border-radius:22px;background:linear-gradient(145deg,rgba(49,115,234,.24),rgba(37,79,151,.28));border:1px solid rgba(129,181,255,.22);color:#b6d7ff}
+.learning-page .exam-mode-symbol svg{width:37px;height:37px}
+.learning-page .exam-mode-copy{min-width:0}
+.learning-page .exam-mode-badge{display:inline-flex;border-radius:999px;background:rgba(66,216,155,.12);color:#8ff0c3;font-size:10px;font-weight:750;letter-spacing:.08em;padding:4px 9px;margin-bottom:7px;border:1px solid rgba(91,230,172,.13)}
+.learning-page .exam-mode-copy h2{font-size:clamp(22px,3vw,29px);line-height:1.25;letter-spacing:-.025em;margin:0 0 6px}
+.learning-page .exam-mode-copy p{margin:0;color:var(--lp-muted);font-size:14px;line-height:1.55}
+.learning-page .learning-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 18px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#2b6bed,#3d84fa);border:1px solid rgba(133,187,255,.36);box-shadow:0 8px 24px rgba(31,105,231,.24);white-space:normal;text-align:center}
+.learning-page .learning-cta:hover{background:#3479f2}
+.learning-page .exam-premium-badge{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(112,173,255,.11);color:#b7d6ff;border:1px solid rgba(120,177,255,.16);font-size:12px;white-space:nowrap}
+.learning-page .exam-premium-badge svg{width:16px;height:16px}
+.learning-page .exam-ticket-lock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.learning-page .exam-ticket-lock h3{margin:0 0 5px}
+.learning-page .exam-ticket-lock p{margin:0}
+.learning-page .exam-ticket-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
+.learning-page .exam-ticket-toolbar .learning-search{width:min(100%,350px)}
+.learning-page .fixed-ticket-grid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px;margin-top:0}
+.learning-page .fixed-ticket-btn{min-height:51px;min-width:0;padding:11px 8px;border-radius:13px;background:var(--lp-surface);color:#dce9fa;border:1px solid var(--lp-border);font-size:14px;font-weight:700;letter-spacing:-.01em;box-shadow:none;white-space:nowrap}
+.learning-page .fixed-ticket-btn:hover:not(:disabled){background:#244368;border-color:#729ce0;color:#fff}
+.learning-page .fixed-ticket-btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:980px){.learning-page .catalog-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-page .learning-hero{grid-template-columns:minmax(0,1.35fr) minmax(205px,.65fr);gap:25px}.learning-page .learning-hero-metrics>div{padding:15px 12px}.learning-page .exam-random,.learning-page .exam-ticket-lock{grid-template-columns:auto minmax(0,1fr)}.learning-page .exam-random .learning-cta,.learning-page .exam-ticket-lock .learning-cta{grid-column:2;justify-self:start}}
+@media(max-width:680px){.learning-page .learning-main{width:calc(100% - 24px);margin-top:18px}.learning-page .learning-hero{grid-template-columns:1fr;gap:20px;padding:26px 20px;border-radius:22px}.learning-page .learning-hero-metrics>div{padding:15px 13px;border-radius:14px}.learning-page .learning-hero-metrics strong{font-size:32px}.learning-page .learning-panel{padding:18px 13px;border-radius:22px}.learning-page .learning-section-heading{gap:10px;margin-bottom:15px;align-items:flex-start;flex-wrap:wrap}.learning-page .learning-text-link{font-size:12px}.learning-page .catalog-tools{gap:11px;margin-bottom:20px}.learning-page .catalog-filter-row{gap:6px}.learning-page .learning-filter{font-size:12px;padding:7px 10px;min-height:34px}.learning-page .catalog-topic-grid{grid-template-columns:1fr;gap:8px}.learning-page .catalog-topic-card{min-height:78px;padding:12px;border-radius:14px;gap:10px}.learning-page .catalog-topic-number{flex-basis:39px;height:39px}.learning-page .catalog-topic-body strong{font-size:14px}.learning-page .catalog-group-heading p{font-size:12px}.learning-page .catalog-group+.catalog-group{margin-top:23px;padding-top:21px}.learning-page .exam-random,.learning-page .exam-ticket-lock{grid-template-columns:auto minmax(0,1fr);gap:13px}.learning-page .exam-mode-symbol{width:49px;height:49px;border-radius:15px}.learning-page .exam-mode-symbol svg{width:28px;height:28px}.learning-page .exam-random .learning-cta,.learning-page .exam-ticket-lock .learning-cta{grid-column:1/-1;justify-self:stretch;width:100%}.learning-page .exam-mode-copy p{font-size:13px}.learning-page .exam-premium-badge{font-size:11px}.learning-page .exam-ticket-toolbar{align-items:flex-start;flex-direction:column;gap:9px}.learning-page .exam-ticket-toolbar .learning-search{width:100%}.learning-page .fixed-ticket-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.learning-page .fixed-ticket-btn{font-size:12px;min-height:46px;padding:8px 3px}.learning-page .learning-session{scroll-margin-top:155px}.learning-page .learning-session-placeholder{padding:15px;gap:10px}.learning-page .learning-session-icon{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.learning-page .catalog-topic-card{transition:none}}

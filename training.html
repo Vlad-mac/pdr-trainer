@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDR Trainer — Тренування</title>
+    <title>PDR Trainer — Іспит</title>
     <meta name="description" content="PDR Trainer — іспит із 20 випадкових запитань або фіксований екзаменаційний білет.">
     <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="page-background.css">
+    <link rel="stylesheet" href="learning-pages.css">
 </head>
-<body style="visibility:hidden;">
+<body class="learning-page exam-page" style="visibility:hidden;">
 
     <div id="auth-screen" class="auth-screen">
         <div class="auth-card">
@@ -40,49 +41,33 @@
             </nav>
         </header>
 
-        <main class="page">
-            <section class="hero">
-                <h1>Тренування</h1>
-                <p>
-                    Запусти безкоштовний іспит із 20 випадкових запитань або обери білет з активним доступом.
-                    Іспит вважається успішним, якщо допущено не більше 2 помилок.
-                </p>
+        <main class="page learning-main">
+            <section class="hero learning-hero exam-hero"><div class="learning-hero-copy"><span class="learning-kicker"><i></i> ПІДГОТОВКА ДО ТЕОРЕТИЧНОГО ІСПИТУ</span><h1>Іспит ПДР<span>.</span></h1><p>Перевір свої знання в умовах теоретичного іспиту. Обирай випадкові запитання або тренуйся за фіксованими білетами.</p></div><div class="learning-hero-metrics"><div><strong>20</strong><span>запитань в іспиті</span></div><div><strong>≤ 2</strong><span>допустимі помилки</span></div></div></section>
+            <section class="card-section learning-panel exam-random">
+                <div class="exam-mode-symbol"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg></div>
+                <div class="exam-mode-copy"><span class="exam-mode-badge">БЕЗКОШТОВНО</span><h2>Випадковий іспит</h2><p>Система щоразу генерує нову добірку з 20 запитань. Чудовий спосіб перевірити готовність до іспиту.</p></div>
+                <button class="btn btn-primary learning-cta" type="button" onclick="openTraining()">Почати іспит <svg class="learning-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
             </section>
-
-            <section class="card-section">
-                <h2>Іспит</h2>
-                <div class="panel">
-                    <p>
-                        Натисни кнопку нижче, щоб почати новий іспит із 20 випадкових питань.
-                    </p>
-                    <button class="btn btn-primary" onclick="openTraining()">Старт</button>
+            <section class="card-section learning-panel exam-tickets" id="fixed-exam-section" hidden>
+                <div class="learning-section-heading"><div><span class="learning-eyebrow">ЕКЗАМЕНАЦІЙНІ БІЛЕТИ</span><h2>Іспит за білетами</h2><p>86 фіксованих білетів · по 20 запитань</p></div><span class="exam-premium-badge"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> З активним доступом</span></div>
+                <div id="fixed-ticket-locked" class="exam-ticket-lock" hidden>
+                    <div class="learning-lock-symbol"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg></div><div><h3>Відкрий усі 86 білетів</h3><p>Фіксовані білети доступні після оплати доступу на 6 тижнів. Випадковий іспит залишається безкоштовним.</p></div><a class="btn btn-primary learning-cta" id="fixed-ticket-access-action" href="auth.html">Увійти або зареєструватися</a>
+                </div>
+                <div id="fixed-ticket-panel" hidden>
+                    <div class="exam-ticket-toolbar"><div class="learning-search"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="ticket-search" type="search" inputmode="numeric" maxlength="2" aria-label="Пошук білета за номером" placeholder="Знайти білет за номером"></div><span id="ticket-visible-count" class="learning-caption" aria-live="polite">86 білетів</span></div>
+                    <div class="fixed-ticket-grid" id="fixed-ticket-grid" aria-label="Екзаменаційні білети"></div>
+                    <div id="ticket-empty" class="learning-empty" hidden><strong>Такого білета немає</strong><p>Введи номер від 1 до 86.</p><button class="btn btn-secondary" type="button" id="ticket-reset">Показати всі</button></div>
                 </div>
             </section>
-
-            <section class="card-section" id="fixed-exam-section" hidden>
-                <h2>Іспит за білетами</h2>
-                <div class="panel">
-                    <div id="fixed-ticket-locked" hidden>
-                        <p>🔒 86 фіксованих білетів доступні після оплати доступу на 6 тижнів.</p>
-                        <a class="btn btn-primary" id="fixed-ticket-access-action" href="auth.html">Увійти або зареєструватися</a>
-                    </div>
-                    <div id="fixed-ticket-panel" hidden>
-                        <p>Обери один із 86 білетів. Кожен містить 20 запитань у фіксованому порядку.</p>
-                        <div class="fixed-ticket-grid" id="fixed-ticket-grid" aria-label="Екзаменаційні білети"></div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="training" class="card-section">
-                <h2>Початок іспиту</h2>
-                <div class="panel">
-                    <p>Натисни “Старт”, щоб згенерувати новий іспит.</p>
-                </div>
+            <section id="training" class="card-section learning-panel learning-session">
+                <div class="learning-section-heading"><div><span class="learning-eyebrow">ТВОЄ ТРЕНУВАННЯ</span><h2>Початок іспиту</h2></div></div>
+                <div class="learning-session-placeholder"><span class="learning-session-icon"><svg  aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7v5a9 9 0 0 0 9 9 9 9 0 0 0 9-9V7z"/><path d="m8 12 3 3 5-6"/></svg></span><div><strong>Готовий перевірити себе?</strong><p>Натисни «Почати іспит» або обери білет, щоб розпочати.</p></div></div>
             </section>
         </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
+    <script src="learning-pages.js"></script>
 </body>
 </html>
