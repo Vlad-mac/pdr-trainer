@@ -921,7 +921,7 @@ async function startExam(ticketNumber = null) {
     stopTopicTimer();
     startTopicTimer();
 
-    currentQuestions = fixedQuestions || getRandomQuestions(allQuestions.filter(q => q.ticketOnly !== true), 20);
+    currentQuestions = fixedQuestions || getRandomQuestions(allQuestions.filter(q => q.ticketOnly !== true && q.categoryOnly !== true), 20);
 
     if (currentQuestions.length === 0) {
         const trainingSection =
