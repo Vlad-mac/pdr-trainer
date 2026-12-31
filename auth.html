@@ -7,21 +7,44 @@
     <meta name="description" content="Вхід або реєстрація в PDR Trainer.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="page-background.css">
+    <link rel="stylesheet" href="auth-page.css">
 </head>
-<body>
+<body class="auth-page">
     <main class="auth-screen">
+        <div class="auth-layout">
+            <section class="auth-welcome" aria-label="Про PDR Trainer">
+                <a class="auth-brand" href="index.html" aria-label="PDR Trainer — головна">🚗 PDR Trainer</a>
+                <p class="auth-eyebrow">Підготовка до іспиту з ПДР</p>
+                <h2>Твій шлях до<br>водійського<br class="auth-desktop-break"> посвідчення.</h2>
+                <p class="auth-welcome-copy">Вивчай правила, тренуйся за темами та відстежуй свій прогрес у власному кабінеті.</p>
+                <a class="auth-back" href="index.html">← На головну</a>
+            </section>
         <section class="auth-card" aria-labelledby="auth-title">
-            <h1 id="auth-title">Вхід / Реєстрація</h1>
-            <p id="auth-subtitle" class="auth-subtitle">Увійдіть до свого облікового запису або зареєструйтеся, щоб отримати доступ до сервісу.</p>
+            <div class="auth-card-mark"><span></span> Твій особистий кабінет</div>
+            <h1 id="auth-title">Вхід до акаунта</h1>
+            <p id="auth-subtitle" class="auth-subtitle">Продовжуй підготовку там, де зупинився.</p>
 
-            <div id="auth-main-form" class="auth-form">
-                <input type="text" id="auth-name" placeholder="ПІБ" autocomplete="name">
-                <input type="email" id="auth-email" placeholder="Email" autocomplete="email">
-                <input type="password" id="auth-password" placeholder="Пароль" autocomplete="current-password">
-                <button type="button" class="btn btn-primary" id="auth-register-button" onclick="registerFromForm()">Зареєструватися</button>
-                <button type="button" class="btn btn-secondary" id="auth-login-button" onclick="loginFromForm()">Увійти</button>
-                <button type="button" class="btn btn-secondary" id="auth-forgot-password-button" onclick="requestPasswordRecovery()">Забули пароль?</button>
-                <button type="button" class="btn btn-secondary" onclick="location.href='index.html'">Повернутися на сайт</button>
+            <div id="auth-main-form" class="auth-form" data-mode="login">
+                <div class="auth-mode-switch" role="group" aria-label="Обери спосіб входу">
+                    <button type="button" id="auth-mode-login" class="auth-mode-button" aria-pressed="true">Вхід</button>
+                    <button type="button" id="auth-mode-register" class="auth-mode-button" aria-pressed="false">Реєстрація</button>
+                </div>
+                <label class="auth-field" id="auth-name-field" for="auth-name" hidden>
+                    <span>ПІБ</span>
+                    <input type="text" id="auth-name" placeholder="Ім’я та прізвище" autocomplete="name">
+                </label>
+                <label class="auth-field" for="auth-email">
+                    <span>Електронна пошта</span>
+                    <input type="email" id="auth-email" placeholder="name@example.com" autocomplete="email">
+                </label>
+                <label class="auth-field" for="auth-password">
+                    <span>Пароль</span>
+                    <input type="password" id="auth-password" placeholder="Введи свій пароль" autocomplete="current-password">
+                </label>
+                <button type="button" id="auth-forgot-password-button" class="auth-text-button" onclick="requestPasswordRecovery()">Забули пароль?</button>
+                <button type="button" class="btn btn-primary auth-submit" id="auth-login-button" onclick="loginFromForm()">Увійти <span aria-hidden="true">→</span></button>
+                <button type="button" class="btn btn-primary auth-submit" id="auth-register-button" onclick="registerFromForm()" hidden>Зареєструватися <span aria-hidden="true">→</span></button>
+                <p class="auth-mode-note" id="auth-mode-note">Вперше тут? Обери «Реєстрація».</p>
             </div>
 
             <div id="auth-recovery-form" class="auth-form" style="display: none;">
@@ -39,8 +62,10 @@
 
             <p id="auth-message" class="auth-message" aria-live="polite"></p>
         </section>
+        </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
+    <script src="auth-page.js"></script>
 </body>
 </html>
