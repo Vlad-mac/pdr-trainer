@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDR Trainer — Тренування</title>
-    <meta name="description" content="PDR Trainer — режим тренування з іспитом на 20 випадкових запитань. Кожен запуск створює новий набір питань.">
+    <meta name="description" content="PDR Trainer — іспит із 20 випадкових запитань або фіксований екзаменаційний білет.">
     <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="page-background.css">
 </head>
@@ -44,7 +44,7 @@
             <section class="hero">
                 <h1>Тренування</h1>
                 <p>
-                    Запусти іспит із 20 випадкових запитань. Кожного разу набір буде новий.
+                    Запусти іспит із 20 випадкових запитань або обери фіксований білет.
                     Іспит вважається успішним, якщо допущено не більше 2 помилок.
                 </p>
             </section>
@@ -59,6 +59,14 @@
                 </div>
             </section>
 
+            <section class="card-section" id="fixed-exam-section" hidden>
+                <h2>Іспит за білетами</h2>
+                <div class="panel">
+                    <p>Обери один із 86 білетів. Кожен містить 20 запитань у фіксованому порядку.</p>
+                    <div class="fixed-ticket-grid" id="fixed-ticket-grid" aria-label="Екзаменаційні білети"></div>
+                </div>
+            </section>
+
             <section id="training" class="card-section">
                 <h2>Початок іспиту</h2>
                 <div class="panel">
@@ -69,6 +77,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="exam-tickets.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

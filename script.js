@@ -5,6 +5,7 @@ let score = 0;
 let answered = false;
 let currentTopic = "";
 let currentMode = "topic"; // "topic", "exam", "wrong"
+let currentExamTicket = null;
 let questionStates = {};
 let currentTopicStarted = false;
 
@@ -83,6 +84,7 @@ async function loadQuestions() {
         }
 
         allQuestions = await response.json();
+        renderFixedExamTickets();
 
     } catch (error) {
         console.error("Помилка завантаження питань:", error);
@@ -722,7 +724,7 @@ function openTopic(topic) {
 
     currentQuestions =
         allQuestions.filter(
-            (q) => q.topic === topic
+            (q) => q.ticketOnly !== true && q.topic === topic
         );
 
     if (currentQuestions.length === 0) {
@@ -805,7 +807,43 @@ function startTopic() {
    START EXAM
 ========================================================= */
 
-function startExam() {
+function resolveFixedExamTicket(ticketNumber) {
+    const refs = window.PDR_FIXED_TICKETS?.[ticketNumber - 1];
+    if (!Array.isArray(refs) || refs.length !== 20) return null;
+
+    const questions = refs.map(ref => {
+        const matching = allQuestions.filter(q =>
+            typeof ref === "number"
+                ? q.id === ref
+                : q.id === ref.id && q.question === ref.question
+        );
+        return matching.length === 1 ? matching[0] : null;
+    });
+
+    if (questions.some(q => !q) || new Set(questions).size !== 20) return null;
+    return questions;
+}
+
+function renderFixedExamTickets() {
+    const section = document.getElementById("fixed-exam-section");
+    const grid = document.getElementById("fixed-ticket-grid");
+    if (!section || !grid) return;
+    if (!Array.isArray(window.PDR_FIXED_TICKETS) || window.PDR_FIXED_TICKETS.length !== 86) return;
+
+    grid.replaceChildren();
+    for (let n = 1; n <= 86; n++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-secondary fixed-ticket-btn";
+        button.textContent = `Білет №${n}`;
+        button.disabled = !resolveFixedExamTicket(n);
+        button.addEventListener("click", () => startExam(n));
+        grid.appendChild(button);
+    }
+    section.hidden = false;
+}
+
+function startExam(ticketNumber = null) {
     if (!currentUser) {
         alert(
             "Спочатку потрібно увійти або зареєструватися."
@@ -813,6 +851,13 @@ function startExam() {
         return;
     }
 
+    const fixedQuestions = ticketNumber === null ? null : resolveFixedExamTicket(ticketNumber);
+    if (ticketNumber !== null && !fixedQuestions) {
+        alert("Не вдалося завантажити цей білет. Онови сторінку.");
+        return;
+    }
+
+    currentExamTicket = ticketNumber;
     currentMode = "exam";
     currentTopic = "Екзамен";
 
@@ -828,11 +873,7 @@ function startExam() {
     stopTopicTimer();
     startTopicTimer();
 
-    currentQuestions =
-        getRandomQuestions(
-            allQuestions,
-            20
-        );
+    currentQuestions = fixedQuestions || getRandomQuestions(allQuestions.filter(q => q.ticketOnly !== true), 20);
 
     if (currentQuestions.length === 0) {
         const trainingSection =
@@ -858,6 +899,7 @@ function startExam() {
     };
 
     showQuestion();
+    document.querySelector("#training")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 
@@ -903,7 +945,7 @@ function showQuestion() {
 
     const title =
         currentMode === "exam"
-            ? "Іспит"
+            ? (currentExamTicket === null ? "Іспит" : `Іспит · Білет №${currentExamTicket}`)
             : currentMode === "wrong"
                 ? "Мої помилкові тести"
                 : `Тема: ${currentTopic}`;
@@ -1418,7 +1460,7 @@ function showExamResult() {
 
     trainingSection.innerHTML = `
         <h2>
-            Іспит завершено
+            ${currentExamTicket === null ? "Іспит завершено" : `Білет №${currentExamTicket} завершено`}
         </h2>
 
         <div class="panel">
@@ -1460,7 +1502,7 @@ function showExamResult() {
 
             <button
                 class="nav-btn"
-                onclick="location.href='training.html'"
+                onclick="currentExamTicket === null ? location.href='training.html' : startExam(currentExamTicket)"
             >
                 Пройти іспит ще раз
             </button>
