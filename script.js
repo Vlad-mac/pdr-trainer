@@ -397,6 +397,8 @@ function showTopicsLockedMessage() {
    PAYMENT
 ========================================================= */
 
+let paymentPreparationInProgress = false;
+
 async function startPayment(event) {
     if (
         event &&
@@ -420,6 +422,21 @@ async function startPayment(event) {
             "у вашому профілі."
         );
         return;
+    }
+
+    // Preparing a signed payment is asynchronous; only a fresh user click
+    // on the actual POST submit button should open the payment tab.
+    if (paymentPreparationInProgress || document.getElementById("pdr-payment-dialog")) return;
+    paymentPreparationInProgress = true;
+    const trigger = event?.currentTarget instanceof HTMLButtonElement
+        ? event.currentTarget : null;
+    const originalButtonText = trigger?.textContent;
+    const wasDisabled = trigger?.disabled;
+    if (trigger) {
+        trigger.disabled = true;
+        trigger.setAttribute("aria-busy", "true");
+        trigger.classList.add("pdr-payment-preparing");
+        trigger.textContent = "Готуємо оплату…";
     }
 
     try {
@@ -557,7 +574,7 @@ async function startPayment(event) {
 
         form.acceptCharset = "utf-8";
         form.target = "_blank";
-        form.style.display = "none";
+        form.className = "pdr-payment-form";
 
         const fields = {
             merchantAccount:
@@ -670,9 +687,93 @@ async function startPayment(event) {
             }
         );
 
-        document.body.appendChild(form);
+        // Payment data, amount, signature, POST destination and callback are
+        // intentionally unchanged. Safari receives a new user activation.
+        const dialog = document.createElement("dialog");
+        dialog.id = "pdr-payment-dialog";
+        dialog.className = "pdr-payment-dialog";
+        dialog.setAttribute("aria-labelledby", "pdr-payment-heading");
+        dialog.setAttribute("aria-describedby", "pdr-payment-description");
 
-        form.submit();
+        const content = document.createElement("div");
+        content.className = "pdr-payment-content";
+        content.innerHTML = `
+            <div class="pdr-payment-top">
+                <span class="pdr-payment-brand">PDR TRAINER · ОПЛАТА</span>
+                <span class="pdr-payment-step">КРОК 2 ІЗ 2</span>
+            </div>
+            <div class="pdr-payment-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>
+                </svg>
+            </div>
+            <h2 id="pdr-payment-heading">Усе готово до оплати</h2>
+            <p id="pdr-payment-description" class="pdr-payment-description">Продовжте до WayForPay, щоб безпечно оплатити доступ. Платіжна сторінка відкриється у новій вкладці.</p>
+            <div class="pdr-payment-summary">
+                <div><span class="pdr-payment-label">До сплати</span><strong class="pdr-payment-amount"></strong></div>
+                <span class="pdr-payment-ready"><span aria-hidden="true">✓</span> Підготовлено</span>
+            </div>
+        `;
+
+        const amount = Number(fields.amount);
+        content.querySelector(".pdr-payment-amount").textContent =
+            Number.isFinite(amount) && fields.currency === "UAH"
+                ? amount.toLocaleString("uk-UA", { maximumFractionDigits: 2 }) + " грн"
+                : fields.amount + " " + fields.currency;
+
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.className = "btn btn-primary pdr-payment-submit";
+        submit.textContent = "Перейти до WayForPay";
+
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "pdr-payment-close";
+        close.textContent = "Скасувати";
+        close.addEventListener("click", () => {
+            if (typeof dialog.close === "function" && dialog.open) dialog.close();
+            else dialog.remove();
+        });
+
+        const footer = document.createElement("p");
+        footer.className = "pdr-payment-footer";
+        footer.textContent = "Оплата відбувається на захищеній сторінці WayForPay.";
+        form.append(submit, close, footer);
+        content.appendChild(form);
+        dialog.appendChild(content);
+
+        let submitted = false;
+        form.addEventListener("submit", (submitEvent) => {
+            if (submitted) {
+                submitEvent.preventDefault();
+                return;
+            }
+            // Do not await anything or call form.submit() here: the browser
+            // performs its native POST while the click is still active.
+            submitted = true;
+            submit.disabled = true;
+            submit.textContent = "Перехід до WayForPay…";
+            close.textContent = "Повернутися до сайту";
+            content.querySelector("#pdr-payment-heading").textContent = "Завершіть оплату у новій вкладці";
+            content.querySelector("#pdr-payment-description").textContent =
+                "Якщо вкладка не відкрилася, закрийте це вікно й повторіть спробу. Статус доступу оновиться після успішної оплати.";
+        });
+        dialog.addEventListener("close", () => {
+            dialog.remove();
+            if (trigger && !trigger.disabled && !trigger.hidden) trigger.focus();
+        }, { once: true });
+
+        document.body.appendChild(dialog);
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else {
+            dialog.setAttribute("open", "");
+            dialog.setAttribute("role", "dialog");
+            dialog.setAttribute("aria-modal", "true");
+            dialog.addEventListener("keydown", e => {
+                if (e.key === "Escape") close.click();
+            });
+            submit.focus();
+        }
 
     } catch (err) {
         console.error(
@@ -683,6 +784,16 @@ async function startPayment(event) {
         alert(
             "Помилка запуску оплати."
         );
+    } finally {
+        paymentPreparationInProgress = false;
+        if (trigger) {
+            trigger.disabled = wasDisabled;
+            trigger.removeAttribute("aria-busy");
+            trigger.classList.remove("pdr-payment-preparing");
+            if (trigger.textContent === "Готуємо оплату…") {
+                trigger.textContent = originalButtonText;
+            }
+        }
     }
 }
 

@@ -956,3 +956,75 @@ body {
     .fixed-ticket-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .fixed-ticket-btn { font-size: 13px; padding: 10px 3px; }
 }
+
+/* WayForPay: two-step payment confirmation, scoped to the checkout prompt. */
+.pdr-payment-preparing { cursor: wait !important; opacity: .78; gap: 10px; }
+.pdr-payment-preparing::after {
+    content: ""; flex: 0 0 15px; width: 15px; height: 15px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff; animation: pdr-payment-spin .75s linear infinite;
+}
+@keyframes pdr-payment-spin { to { transform: rotate(360deg); } }
+.pdr-payment-dialog {
+    position: fixed; inset: 0; margin: auto;
+    width: min(460px, calc(100% - 28px)); max-width: none;
+    max-height: calc(100% - 28px); overflow: auto;
+    padding: 0; border: 1px solid #38557a; border-radius: 24px;
+    background: #111e31; color: #f8fafc; z-index: 10001;
+    box-shadow: 0 30px 100px rgba(0,0,0,.65);
+    font-family: Arial, sans-serif; box-sizing: border-box;
+}
+.pdr-payment-dialog[open] {
+    background: radial-gradient(ellipse at 20% 0%, rgba(48,99,190,.23), transparent 56%), #111e31;
+}
+.pdr-payment-dialog:not([open]) { display: none; }
+.pdr-payment-dialog::backdrop { background: rgba(3,9,20,.76); backdrop-filter: blur(5px); }
+.pdr-payment-content { padding: clamp(20px, 5vw, 30px); }
+.pdr-payment-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pdr-payment-brand { color: #8fb8ff; font-size: 12px; font-weight: 800; letter-spacing: .11em; }
+.pdr-payment-step { color: #afc0d7; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+.pdr-payment-icon {
+    display: grid; place-items: center; width: 58px; height: 58px; margin: 25px 0 15px;
+    color: #95bdff; border-radius: 17px; background: rgba(59,130,246,.15);
+    border: 1px solid rgba(96,165,250,.3);
+}
+.pdr-payment-icon svg { width: 30px; height: 30px; }
+.pdr-payment-content h2 {
+    color: #fff; margin: 0 0 10px; font-size: clamp(25px, 5vw, 30px);
+    line-height: 1.16; letter-spacing: -.03em;
+}
+.pdr-payment-description { color: #b7c7db; font-size: 15px; line-height: 1.55; margin: 0 0 23px; }
+.pdr-payment-summary {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; padding: 17px;
+    background: rgba(6,14,28,.68); border: 1px solid #2d476c; border-radius: 16px;
+}
+.pdr-payment-label { display: block; font-size: 13px; color: #a7b9d0; margin-bottom: 5px; }
+.pdr-payment-amount { font-size: 30px; line-height: 1.15; letter-spacing: -.045em; color: #fff; overflow-wrap: anywhere; }
+.pdr-payment-ready { color: #8ce3be; background: rgba(16,185,129,.12); border: 1px solid rgba(52,211,153,.21); border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pdr-payment-ready span { margin-right: 3px; }
+.pdr-payment-form { display: grid; gap: 10px; margin: 20px 0 0; }
+.pdr-payment-form .pdr-payment-submit {
+    width: 100%; min-height: 52px; padding: 13px 16px;
+    border: 0; border-radius: 13px; background: linear-gradient(135deg,#357af5,#1d55dc);
+    color: #fff; box-shadow: 0 10px 28px rgba(37,99,235,.24);
+    font-size: 16px; font-weight: 700; text-align: center;
+}
+.pdr-payment-form .pdr-payment-submit:disabled { opacity: .65; cursor: default; transform: none; }
+.pdr-payment-close {
+    appearance: none; font: 600 14px Arial,sans-serif; min-height: 42px;
+    background: transparent; color: #b7c7db; border: 0; border-radius: 10px;
+    cursor: pointer;
+}
+.pdr-payment-close:hover { color: #fff; background: rgba(148,163,184,.08); }
+.pdr-payment-form button:focus-visible { outline: 2px solid #92c0ff; outline-offset: 3px; }
+.pdr-payment-footer { color: #9baec7; text-align: center; font-size: 12px; line-height: 1.5; margin: 2px 0 0; }
+@media (max-width: 400px) {
+    .pdr-payment-content { padding: 21px; }
+    .pdr-payment-summary { padding: 14px; }
+    .pdr-payment-amount { font-size: 27px; }
+    .pdr-payment-icon { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pdr-payment-preparing::after { animation: none; }
+}
