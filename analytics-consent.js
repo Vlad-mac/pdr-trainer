@@ -93,10 +93,13 @@
     host.id = 'pdr-analytics-preferences';
     const shadow=host.attachShadow({mode:'open'});
     shadow.innerHTML = `<style>
-      :host{all:initial;position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147480200; font:14px/1.5 system-ui,-apple-system,Arial,sans-serif;color:#f4f7ff}
+      :host{all:initial;display:block;text-align:center;margin:14px auto;padding:0 12px;font:14px/1.5 system-ui,-apple-system,Arial,sans-serif;color:#f4f7ff}
+      :host([data-placement="footer"]){display:inline-flex;margin:0;padding:0;align-items:center}
+      :host([data-open]){position:fixed;display:block;text-align:left;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147480200;margin:0;padding:0}
       *,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important}
       button,a{font:inherit} button{cursor:pointer} button:focus-visible,a:focus-visible{outline:3px solid #8bc4ff;outline-offset:3px}
-      .settings{border:1px solid #40516c;padding:6px 10px;color:#d6e3f6;background:#14223a;border-radius:999px;box-shadow:0 2px 10px #0003;font-size:12px}
+      .settings{border:0;padding:3px 0;color:#b6c1d3;background:transparent;font-size:13px;text-decoration:none}
+      .settings:hover{color:#94c5ff;text-decoration:underline}
       .panel{position:relative;width:min(365px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;border:1px solid #344c72;background:#122038;padding:16px;border-radius:16px;box-shadow:0 12px 40px #0006}
       h2{font-size:16px;line-height:1.25;margin:0 34px 8px 0;color:#fff}
       .close{position:absolute;right:9px;top:7px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#c6d4e9;font-size:24px;line-height:1}
@@ -106,7 +109,7 @@
       .actions button:hover{background:#315684}
       .status{font-size:12px;color:#a9c6e6;margin:0 0 8px}
     </style>
-    <button type="button" class="settings" aria-expanded="false" aria-controls="panel">⚙ Cookies</button>
+    <button type="button" class="settings" aria-expanded="false" aria-controls="panel">Налаштування cookie</button>
     <section class="panel" id="panel" aria-label="Налаштування cookies" hidden>
       <button type="button" class="close" aria-label="Закрити без надання згоди" title="Закрити">×</button>
       <h2>Файли cookie</h2>
@@ -115,7 +118,17 @@
       <div class="actions"><button type="button" class="no">Заборонити</button><button type="button" class="yes">Дозволити</button></div>
     </section>`;
     const settings=shadow.querySelector('.settings'), panel=shadow.querySelector('.panel'), status=shadow.querySelector('.status');
+    const footer=document.querySelector('footer, .rules-footer');
     function show(open) {
+      // Only the consent panel floats. After selection the control is an ordinary footer link.
+      if(open){
+        host.setAttribute('data-open','');host.removeAttribute('data-placement');
+        if(host.parentNode!==document.body)document.body.appendChild(host);
+      }else{
+        host.removeAttribute('data-open');
+        if(footer){host.setAttribute('data-placement','footer');if(host.parentNode!==footer)footer.appendChild(host)}
+        else{host.removeAttribute('data-placement');if(host.parentNode!==document.body)document.body.appendChild(host)}
+      }
       settings.hidden=open;
       settings.setAttribute('aria-expanded',String(open));
       panel.hidden=!open;
@@ -123,9 +136,9 @@
       status.textContent=choice==='yes'?'Необов’язкові cookie дозволено.':'Необов’язкові cookie заборонено.';
     }
     settings.addEventListener('click',()=>show(true));
-    shadow.querySelector('.yes').addEventListener('click',()=>{setChoice('yes');show(false);settings.focus()});
-    shadow.querySelector('.no').addEventListener('click',()=>{setChoice('no');show(false);settings.focus()});
-    shadow.querySelector('.close').addEventListener('click',()=>{if(choice===null)setChoice('no');show(false);settings.focus()});
+    shadow.querySelector('.yes').addEventListener('click',()=>{setChoice('yes');show(false);settings.focus({preventScroll:true})});
+    shadow.querySelector('.no').addEventListener('click',()=>{setChoice('no');show(false);settings.focus({preventScroll:true})});
+    shadow.querySelector('.close').addEventListener('click',()=>{if(choice===null)setChoice('no');show(false);settings.focus({preventScroll:true})});
     document.body.appendChild(host);
     show(choice===null);
   }
