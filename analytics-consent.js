@@ -97,8 +97,10 @@
       *,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important}
       button,a{font:inherit} button{cursor:pointer} button:focus-visible,a:focus-visible{outline:3px solid #8bc4ff;outline-offset:3px}
       .settings{border:1px solid #40516c;padding:6px 10px;color:#d6e3f6;background:#14223a;border-radius:999px;box-shadow:0 2px 10px #0003;font-size:12px}
-      .panel{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;border:1px solid #344c72;background:#122038;padding:16px;border-radius:16px;box-shadow:0 12px 40px #0006}
-      h2{font-size:17px;line-height:1.25;margin:0 0 6px;color:#fff} p{color:#c6d4e9;margin:0 0 10px;font-size:13px;line-height:1.5}
+      .panel{position:relative;width:min(365px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;border:1px solid #344c72;background:#122038;padding:16px;border-radius:16px;box-shadow:0 12px 40px #0006}
+      h2{font-size:16px;line-height:1.25;margin:0 34px 8px 0;color:#fff}
+      .close{position:absolute;right:9px;top:7px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#c6d4e9;font-size:24px;line-height:1}
+      .close:hover{background:#243f66;color:#fff} p{color:#c6d4e9;margin:0 0 10px;font-size:13px;line-height:1.5}
       a{color:#94c5ff;text-decoration:underline} .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
       .actions button{border:1px solid #5e9de6;border-radius:10px;padding:10px 8px;font-size:13px;font-weight:600;color:#eff6ff;background:#243f66}
       .actions button:hover{background:#315684}
@@ -106,11 +108,11 @@
     </style>
     <button type="button" class="settings" aria-expanded="false" aria-controls="panel">⚙ Cookies</button>
     <section class="panel" id="panel" aria-label="Налаштування cookies" hidden>
-      <h2>Приватність на PDR Trainer</h2>
-      <p>Необхідні дані потрібні для роботи сайту. За твоїм дозволом Google Analytics допоможе нам зрозуміти, скільки людей відвідують сайт та які сторінки найкорисніші. Це не впливає на доступ до тестів і оплату.</p>
-      <p><a href="/privacy.html">Політика конфіденційності</a></p>
+      <button type="button" class="close" aria-label="Закрити без надання згоди" title="Закрити">×</button>
+      <h2>Файли cookie</h2>
+      <p>Цей сайт використовує файли cookie. Чи дозволяєте ви використання необов’язкових cookie? <a href="/privacy.html">Детальніше</a></p>
       <p class="status" hidden></p>
-      <div class="actions"><button type="button" class="no">Лише необхідні</button><button type="button" class="yes">Дозволити аналітику</button></div>
+      <div class="actions"><button type="button" class="no">Заборонити</button><button type="button" class="yes">Дозволити</button></div>
     </section>`;
     const settings=shadow.querySelector('.settings'), panel=shadow.querySelector('.panel'), status=shadow.querySelector('.status');
     function show(open) {
@@ -118,11 +120,12 @@
       settings.setAttribute('aria-expanded',String(open));
       panel.hidden=!open;
       status.hidden=choice===null;
-      status.textContent=choice==='yes'?'Поточний вибір: аналітику дозволено.':'Поточний вибір: лише необхідні cookies.';
+      status.textContent=choice==='yes'?'Необов’язкові cookie дозволено.':'Необов’язкові cookie заборонено.';
     }
     settings.addEventListener('click',()=>show(true));
     shadow.querySelector('.yes').addEventListener('click',()=>{setChoice('yes');show(false);settings.focus()});
     shadow.querySelector('.no').addEventListener('click',()=>{setChoice('no');show(false);settings.focus()});
+    shadow.querySelector('.close').addEventListener('click',()=>{if(choice===null)setChoice('no');show(false);settings.focus()});
     document.body.appendChild(host);
     show(choice===null);
   }
