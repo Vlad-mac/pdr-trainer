@@ -227,6 +227,33 @@
             .home-page .home-terms { padding: 18px; }
             .home-footer { font-size: 14px; gap: 7px; }
         }
+
+        .home-3d-trainer {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            background: linear-gradient(120deg, #1a304b, #15243a 62%, #204e6a);
+            border: 1px solid #3d6689; border-radius: 24px; color: inherit;
+            padding: 26px 28px; margin: 0 0 24px; text-decoration: none;
+            box-shadow: 0 12px 35px rgba(5, 16, 31, .25);
+            transition: border-color .18s, transform .18s;
+        }
+        .home-3d-trainer:hover { border-color: #6daeff; transform: translateY(-2px); color: inherit; }
+        .home-3d-trainer-copy { min-width: 0; }
+        .home-3d-trainer-label { display: inline-flex; align-items: center; gap: 8px; color: #93cbff; font-size: 13px; font-weight: 700; letter-spacing: .07em; margin-bottom: 9px; }
+        .home-3d-trainer-label b { background: #24517b; color: #d1eaff; border-radius: 999px; padding: 5px 9px; }
+        .home-3d-trainer h2 { margin: 0 0 8px; color: #fff; font-size: clamp(23px, 3.1vw, 34px); line-height: 1.18; }
+        .home-3d-trainer p { color: #bacde3; margin: 0 0 13px; font-size: clamp(15px, 2vw, 19px); line-height: 1.4; }
+        .home-3d-trainer-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .home-3d-trainer-tags span { background: #162c44; border: 1px solid #42617e; border-radius: 999px; color: #cbdef1; font-size: 13px; padding: 6px 10px; }
+        .home-3d-trainer-action { display: flex; flex-direction: column; align-items: center; gap: 11px; min-width: 135px; }
+        .home-3d-trainer-action .home-3d-icon { font-size: 47px; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 22px; background: #152d49; border: 1px solid #4b7297; }
+        .home-3d-trainer-action strong { font-size: 14px; background: #317ed9; color: #fff; padding: 11px 13px; border-radius: 13px; white-space: nowrap; }
+        @media (max-width: 650px) {
+            .home-3d-trainer { gap: 10px; padding: 18px 15px; border-radius: 20px; align-items: flex-start; }
+            .home-3d-trainer-action { min-width: 54px; gap: 8px; }
+            .home-3d-trainer-action .home-3d-icon { width: 51px; height: 51px; font-size: 30px; border-radius: 14px; }
+            .home-3d-trainer-action strong { font-size: 11px; padding: 7px 8px; }
+            .home-3d-trainer-label { font-size: 10px; } .home-3d-trainer-tags span { font-size: 11px; padding: 5px 7px; }
+        }
     </style>
   <link rel="stylesheet" href="page-background.css">
     <link rel="canonical" href="https://pdr-trainer.com/">
@@ -285,6 +312,17 @@
             </section>
 
             
+
+
+            <a class="home-3d-trainer" href="intersection-trainer/" aria-label="3D-тренажер проїзду перехресть: 150 ситуацій">
+                <div class="home-3d-trainer-copy">
+                    <div class="home-3d-trainer-label"><b>НОВЕ</b> ІНТЕРАКТИВНА ПРАКТИКА</div>
+                    <h2>3D-тренажер перехресть</h2>
+                    <p>Визначай черговість проїзду, спостерігай за рухом і навчайся на наслідках помилок.</p>
+                    <div class="home-3d-trainer-tags"><span>75 регульованих</span><span>75 нерегульованих</span><span>3D-симуляція ДТП</span></div>
+                </div>
+                <div class="home-3d-trainer-action" aria-hidden="true"><span class="home-3d-icon">🚦</span><strong>Тренуватися</strong></div>
+            </a>
 
             <section class="card-section home-payment" aria-labelledby="home-payment-title">
                 <div class="home-payment-copy">
