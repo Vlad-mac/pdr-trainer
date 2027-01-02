@@ -1,0 +1,123 @@
+/* PDR Trainer — isolated styles for sign flashcards */
+.sc-guide-hidden{display:none!important}
+#pdr-signcards{--sc-accent:#58a6ff;--sc-bg:#0e1828;--sc-panel:#142238;--sc-border:#2b405f;--sc-text:#eaf2ff;--sc-muted:#9fb3cf;--sc-ok:#43d693;--sc-warn:#ffb657;--sc-radius:22px;margin:0 0 20px;color:var(--sc-text);font-family:Arial,sans-serif;line-height:1.45}
+#pdr-signcards [hidden]{display:none!important}
+#pdr-signcards button{font:inherit;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;line-height:1.35}
+#pdr-signcards button:focus-visible{outline:3px solid #91c9ff;outline-offset:3px}
+#pdr-signcards button:disabled{opacity:.42;cursor:not-allowed}
+#pdr-signcards .sc-switch{display:flex;gap:6px;padding:5px;background:#0d1728;border:1px solid #263952;border-radius:15px;margin:0 0 18px}
+#pdr-signcards .sc-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border:1px solid transparent;border-radius:11px;font-weight:700;color:#aebed5;background:transparent;min-height:44px;white-space:nowrap}
+#pdr-signcards .sc-tab>span:first-child{font-size:20px;line-height:1;color:#7ca7d9}
+#pdr-signcards .sc-tab:hover{background:#192b43;color:#fff}
+#pdr-signcards .sc-tab[aria-selected=true]{background:linear-gradient(135deg,#235291,#1c3e6e);border-color:#3e73b3;color:white;box-shadow:0 4px 14px #050c2080}
+#pdr-signcards .sc-tab[aria-selected=true]>span:first-child{color:#b5d9ff}
+#pdr-signcards .sc-count{font-size:11px;font-weight:700;color:#b4d7ff;background:#315981;padding:3px 7px;border-radius:999px}
+#pdr-signcards .sc-learn{position:relative;padding:24px;border-radius:var(--sc-radius);border:1px solid var(--sc-border);background:radial-gradient(ellipse at 20% 0%,#1b3456 0%,#111d30 42%,#0e1828 80%);box-shadow:0 16px 36px #050c204d}
+#pdr-signcards .sc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+#pdr-signcards .sc-kicker{display:block;color:#6db4ff;font-size:10px;letter-spacing:.1em;font-weight:800;margin-bottom:7px}
+#pdr-signcards .sc-heading h2{margin:0 0 5px;font-size:clamp(23px,4vw,30px);line-height:1.15;color:#f2f7ff;letter-spacing:-.03em;border:0}
+#pdr-signcards .sc-heading p{margin:0;color:var(--sc-muted);font-size:14px}
+#pdr-signcards .sc-section-pill{padding:7px 12px;border:1px solid #36577b;border-radius:10px;color:#a7d1ff;background:#18334f;font-weight:700;font-size:13px;white-space:nowrap}
+#pdr-signcards .sc-progress{padding:15px 17px;border:1px solid #2b425f;border-radius:16px;background:#111e31;margin-bottom:15px}
+#pdr-signcards .sc-progress-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#b8cbe4}
+#pdr-signcards .sc-progress-top strong{color:#e7f7ff;font-size:17px;font-variant-numeric:tabular-nums}
+#pdr-signcards .sc-progress-track{height:8px;margin:9px 0 10px;background:#26384e;border-radius:20px;overflow:hidden}
+#pdr-signcards #sc-progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#3893ef,#43d693);transition:width .28s ease}
+#pdr-signcards .sc-mini-stats{display:flex;gap:16px;flex-wrap:wrap;color:#b2c4da;font-size:12px}
+#pdr-signcards .sc-mini-stats span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#pdr-signcards .sc-mini-stats b{color:#f2f8ff}
+#pdr-signcards .sc-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+#pdr-signcards .sc-green{background:var(--sc-ok)}#pdr-signcards .sc-orange{background:var(--sc-warn)}#pdr-signcards .sc-grey{background:#7187a5}
+#pdr-signcards .sc-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:thin}
+#pdr-signcards .sc-filters button{flex:none;background:#17273d;color:#b5c7e0;border:1px solid #2b435f;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;min-height:38px}
+#pdr-signcards .sc-filters button:hover{border-color:#5b8ec9}
+#pdr-signcards .sc-filters button[aria-pressed=true]{background:#285789;color:#fff;border-color:#5c91d1}
+#pdr-signcards .sc-loading{text-align:center;color:#aebed8;padding:40px 10px}
+#pdr-signcards .sc-trainer{max-width:650px;margin:0 auto}
+#pdr-signcards .sc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:#a7bad5;font-size:13px;font-weight:700}
+#pdr-signcards .sc-tool{background:transparent;border:0;color:#a8c7ee;padding:8px 4px;font-size:13px;font-weight:700}
+#pdr-signcards .sc-tool:hover{color:#fff}
+#pdr-signcards .sc-tool span{color:#69b1ff;font-size:17px}
+#pdr-signcards .sc-stage{position:relative;margin:0 9px 20px;isolation:isolate;touch-action:pan-y}
+#pdr-signcards .sc-stage::before,#pdr-signcards .sc-stage::after{content:"";position:absolute;z-index:-1;inset:7px -6px -7px;border:1px solid #29405a;border-radius:24px;background:#17273b;transform:rotate(-1.5deg);pointer-events:none}
+#pdr-signcards .sc-stage::after{inset:10px -5px -9px;transform:rotate(1.3deg);background:#111f31}
+#pdr-signcards .sc-card{position:relative;padding:16px 18px 18px;border:1px solid #47607f;border-radius:24px;background:radial-gradient(ellipse at 50% 24%,#213b59 0%,#16283f 45%,#111d2d 100%);box-shadow:0 15px 32px #03091180;min-height:380px;touch-action:pan-y;transition:transform .18s ease-out;will-change:transform}
+#pdr-signcards .sc-card::before{content:"";position:absolute;top:0;left:calc(50% - 24px);width:48px;height:4px;background:var(--sc-accent);border-radius:0 0 8px 8px;box-shadow:0 0 15px var(--sc-accent)}
+#pdr-signcards .sc-card.sc-dragging{transition:none}
+#pdr-signcards .sc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 15px;min-height:20px}
+#pdr-signcards .sc-category{display:flex;align-items:center;gap:7px;color:#b7cbe4;font-weight:700;font-size:12px;min-width:0}
+#pdr-signcards .sc-category i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc-accent)}
+#pdr-signcards .sc-face-label{font-size:10px;letter-spacing:.07em;color:#c4d7ed;font-weight:700;background:#0b1727;border:1px solid #2c425d;padding:5px 8px;border-radius:7px;white-space:nowrap}
+#pdr-signcards .sc-front{display:flex;align-items:center;justify-content:center;flex-direction:column;background:transparent;border:0;color:#edf6ff;width:100%;min-height:303px;gap:17px;margin:0;padding:8px 5px 12px;border-radius:17px;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none}
+#pdr-signcards .sc-image-frame{display:grid;place-items:center;width:min(220px,100%);height:218px;max-width:100%;margin:auto;flex:none}
+#pdr-signcards .sc-image-frame img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 15px #01081566);user-select:none;-webkit-user-drag:none}
+#pdr-signcards .sc-front strong{font-size:clamp(20px,3.5vw,25px);letter-spacing:-.025em;line-height:1.2;text-align:center}
+#pdr-signcards .sc-tap-hint{font-size:13px;color:#a1b9d7;text-align:center}
+#pdr-signcards .sc-image-error{font-size:13px;color:#ffbd80;text-align:center}
+#pdr-signcards .sc-back{display:flex;flex-direction:column;min-height:303px}
+#pdr-signcards .sc-answer-head{display:flex;gap:15px;align-items:center;padding:8px 0 13px;border-bottom:1px solid #36506f}
+#pdr-signcards .sc-answer-image{width:88px;height:88px;flex:none;display:grid;place-items:center;border-radius:13px;background:#101b2c}
+#pdr-signcards .sc-answer-image img{width:82px;height:82px;object-fit:contain;user-select:none}
+#pdr-signcards .sc-number{font-size:12px;color:#7ec4ff;font-weight:800;display:block;margin-bottom:4px}
+#pdr-signcards .sc-answer-head h3{font-size:clamp(18px,3.2vw,23px);line-height:1.2;letter-spacing:-.02em;margin:0;color:#f3f8ff}
+#pdr-signcards .sc-description{font-size:15px;color:#d4e1f2;max-height:245px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#466587 transparent;line-height:1.65;padding:13px 4px 4px 0;touch-action:pan-y}
+#pdr-signcards .sc-description p{margin:0 0 9px;color:inherit}
+#pdr-signcards .sc-description p:last-child{margin-bottom:0}
+#pdr-signcards .sc-back-btn{align-self:center;margin:auto 0 0;padding:10px 12px;color:#add5ff;background:transparent;border:0;font-size:13px;font-weight:700}
+#pdr-signcards .sc-controls{display:grid;grid-template-columns:1fr 52px 1fr;gap:12px;align-items:center}
+#pdr-signcards .sc-rate{display:flex;gap:9px;align-items:center;justify-content:center;min-height:56px;padding:12px 10px;border-radius:15px;border:1px solid;font-size:15px;font-weight:700;white-space:nowrap}
+#pdr-signcards .sc-rate span{font-size:21px;font-weight:800;line-height:1}
+#pdr-signcards .sc-repeat{color:#ffd09a;background:#382b24;border-color:#806046}
+#pdr-signcards .sc-repeat:hover{background:#4b372b;border-color:#ffb657}
+#pdr-signcards .sc-know{color:#8df6bd;background:#16352e;border-color:#3b8169}
+#pdr-signcards .sc-know:hover{background:#1c4c3c;border-color:#4edc9c}
+#pdr-signcards .sc-turn{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#1a2b46;border:1px solid #3e5d85;color:#8cc9ff;font-size:25px;line-height:1}
+#pdr-signcards .sc-turn:hover{background:#263f61;color:#fff}
+#pdr-signcards .sc-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0;color:#91a8c2;font-size:12px}
+#pdr-signcards .sc-storage-note{margin:18px 0 0;text-align:center;color:#829bb9;font-size:12px}
+#pdr-signcards .sc-finish{text-align:center;background:#142338;border:1px solid #34516f;border-radius:19px;padding:30px 18px;margin:15px auto 4px;max-width:650px}
+#pdr-signcards .sc-finish-icon{margin:0 auto 10px;background:#1f4b42;color:#71ecae;border:1px solid #367861;width:56px;height:56px;display:grid;place-items:center;font-size:32px;border-radius:50%}
+#pdr-signcards .sc-finish h3{font-size:23px;line-height:1.2;margin:0 0 10px;color:#f3f8ff}
+#pdr-signcards .sc-finish p{font-size:14px;color:#a6bdd8;margin:0 0 17px}
+#pdr-signcards .sc-finish-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#pdr-signcards .sc-finish-actions button{padding:11px 16px;border-radius:12px;border:1px solid #4279b5;background:#234d83;color:#e9f5ff;font-weight:700;font-size:13px}
+#pdr-signcards .sc-finish-actions button:last-child{background:#15283e;color:#c2d9f3;border-color:#3b5473}
+#pdr-signcards .sc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;padding:0;margin:-1px}
+#pdr-signcards .sc-enter{animation:sc-enter .23s ease-out}
+#pdr-signcards .sc-flash{animation:sc-flash .22s ease-out}
+@keyframes sc-enter{from{opacity:.5;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sc-flash{0%{opacity:.6;transform:scaleX(.97)}100%{opacity:1;transform:scaleX(1)}}
+@media(max-width:640px){
+ #pdr-signcards{margin-bottom:14px}
+ #pdr-signcards .sc-switch{margin-bottom:12px}
+ #pdr-signcards .sc-tab{padding:10px 5px;font-size:14px;gap:5px}
+ #pdr-signcards .sc-learn{padding:15px 12px;border-radius:18px}
+ #pdr-signcards .sc-heading{gap:8px;margin-bottom:13px}
+ #pdr-signcards .sc-heading h2{font-size:22px}
+ #pdr-signcards .sc-heading p{font-size:12px}
+ #pdr-signcards .sc-section-pill{padding:6px 9px;font-size:11px}
+ #pdr-signcards .sc-progress{padding:12px;margin-bottom:11px}
+ #pdr-signcards .sc-mini-stats{gap:9px;font-size:11px}
+ #pdr-signcards .sc-filters{gap:5px}
+ #pdr-signcards .sc-filters button{padding:7px 10px;min-height:34px;font-size:12px}
+ #pdr-signcards .sc-card{padding:13px 13px 15px;border-radius:20px;min-height:330px}
+ #pdr-signcards .sc-stage{margin:0 6px 17px}
+ #pdr-signcards .sc-stage::before,#pdr-signcards .sc-stage::after{border-radius:20px}
+ #pdr-signcards .sc-top{margin-bottom:8px}
+ #pdr-signcards .sc-category{font-size:11px}#pdr-signcards .sc-face-label{font-size:9px;padding:4px 5px}
+ #pdr-signcards .sc-front{min-height:265px;gap:12px;padding-bottom:6px}
+ #pdr-signcards .sc-image-frame{width:min(190px,100%);height:183px}
+ #pdr-signcards .sc-front strong{font-size:20px}
+ #pdr-signcards .sc-tap-hint{font-size:12px}
+ #pdr-signcards .sc-back{min-height:265px}
+ #pdr-signcards .sc-answer-head{gap:10px;padding:5px 0 10px}
+ #pdr-signcards .sc-answer-image{width:65px;height:65px}
+ #pdr-signcards .sc-answer-image img{width:61px;height:61px}
+ #pdr-signcards .sc-answer-head h3{font-size:18px}
+ #pdr-signcards .sc-description{max-height:221px;font-size:14px;padding-top:10px}
+ #pdr-signcards .sc-controls{grid-template-columns:1fr 44px 1fr;gap:8px}
+ #pdr-signcards .sc-rate{min-height:49px;font-size:13px;padding:9px 5px;gap:6px;border-radius:13px}
+ #pdr-signcards .sc-turn{width:44px;height:44px;font-size:22px}
+ #pdr-signcards .sc-bottom{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#pdr-signcards *{animation:none!important;transition:none!important}}
